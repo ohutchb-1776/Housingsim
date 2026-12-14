@@ -11,7 +11,7 @@
 
   // ---------- Inputs ----------
   function customPolicy() {
-    return { id: "custom", name: "My Policy", color: "#c8467a",
+    return { id: "custom", name: "My Policy", color: "#cc0000",
       zoningRelief: +$("c-zr").value, publicUnits: +$("c-pu").value,
       tenantProtection: +$("c-tp").value, constructionPenalty: +$("c-cp").value,
       desc: "Your custom combination." };

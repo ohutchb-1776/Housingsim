@@ -4,124 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The line that doesn&rsquo;t move: land value tax findings — Portland Housing Lab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../assets/lab.css">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <style>
-  :root{
-    --s0:.875rem; --s1:1rem; --s2:1.125rem; --s3:1.375rem;
-    --s4:1.875rem; --s5:2.75rem; --s6:3.5rem;
-    --col:66ch; --wide:min(96vw,1060px);
-  }
-
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--paper);color:var(--ink);font-family:var(--serif);
-    font-size:var(--s2);line-height:1.62;margin:0;padding:0 0 6rem;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden}
-  .col{width:var(--col);max-width:92vw;margin-inline:auto}
-  .wide{width:var(--wide);max-width:96vw;margin-inline:auto}
-  h1,h2,h3{text-wrap:balance;font-weight:500;line-height:1.14;margin:0}
-  h1{font-size:var(--s6);letter-spacing:-.025em;font-weight:400}
-  h2{font-size:var(--s4);letter-spacing:-.012em}
-  p{margin:0}
-  a{color:var(--accent);text-underline-offset:2px;text-decoration-thickness:1px}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .mast .eyebrow{color:var(--muted)}
-  .shead .eyebrow{color:var(--accent)}
-  .eyebrow{font-family:var(--sans);font-size:var(--s1);font-weight:600;
-    color:var(--muted)}
-  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  :root{--s0:10px;--s1:11px;--s2:12px;--s3:13px;--s4:15px;--s5:30px;--s6:22px}
+  .col,.wide{width:auto;max-width:none;margin:0}
+  .content main{display:block}
+  .eyebrow{display:block;font-size:10px;font-weight:bold;color:#663300;margin-bottom:2px}
+  .mast .eyebrow{color:#555}
+  .mast hr{display:none}
+  .mast h1{font-size:22px;color:var(--navy);border-bottom:1px solid #cfd8e2;padding-bottom:6px;margin:4px 0 10px}
+  .standfirst{font-size:13px;color:#444;line-height:1.55;margin:0 0 12px}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-  .mast{padding:4.5rem 0 0}
-  .mast .stack{display:flex;flex-direction:column;gap:1.4rem}
-  .standfirst{font-size:var(--s3);line-height:1.44;color:var(--muted);max-width:54ch}
-  .mast hr{border:0;border-top:1px solid var(--ink);margin:2.6rem 0 0}
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));
-    gap:1px;background:var(--rule);border-block:1px solid var(--rule)}
-  .fact{background:var(--paper);padding:.95rem 1.1rem .9rem;display:flex;flex-direction:column;gap:.28rem}
-  .fact .k{font-family:var(--mono);font-size:var(--s0);
-    color:var(--muted)}
-  .fact .v{font-family:var(--mono);font-size:1.15rem;font-variant-numeric:tabular-nums}
-
-  section{margin-top:4.5rem}
-  .shead{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.5rem}
-  .shead::before{content:"";display:block;width:2.25rem;border-top:2px solid var(--accent)}
-  .body-flow{display:flex;flex-direction:column;gap:1.15rem}
-
-  figure{margin:2.4rem 0 0;display:flex;flex-direction:column;gap:1rem}
-  .figtop{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-end;justify-content:space-between}
-  .readout{display:flex;align-items:baseline;gap:.6rem}
-  .readout .big{font-family:var(--mono);font-size:var(--s5);font-variant-numeric:tabular-nums;
-    line-height:1;letter-spacing:-.03em;color:var(--less);transition:color .4s}
-  .readout .lbl{font-size:var(--s1);color:var(--muted);max-width:24ch;line-height:1.3}
-  .toggle{display:inline-flex;border:1px solid var(--rule);background:var(--surface)}
-  .toggle button{font-family:var(--mono);font-size:var(--s0);
-    padding:.6rem .95rem;background:none;border:0;
-    color:var(--muted);cursor:pointer;transition:color .18s,background .18s}
-  .toggle button+button{border-left:1px solid var(--rule)}
-  .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-  .plot{position:relative;background:var(--surface);border:1px solid var(--rule)}
-  .plot svg{display:block;width:100%;height:auto}
-  .legend{display:flex;flex-wrap:wrap;gap:1.35rem;font-family:var(--mono);
-    font-size:var(--s0);color:var(--muted)}
-  .legend span{display:inline-flex;align-items:center;gap:.45rem}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));border:1px solid var(--rule);margin:0 0 6px}
+  .fact{padding:5px 8px;border-right:1px solid var(--rule-soft);background:#fff;display:flex;flex-direction:column}
+  .fact:last-child{border-right:0}
+  .fact .k{font-size:10px;color:var(--navy);font-weight:bold}
+  .fact .v{font-family:var(--serif);font-size:15px;font-weight:bold;color:#222}
+  .main section{margin-top:28px}
+  .shead{margin-bottom:8px}
+  .shead h2{font-size:17px;color:var(--navy);border-bottom:1px solid #cfd8e2;padding-bottom:4px;margin:0}
+  .body-flow p{margin:0 0 9px;max-width:72ch}
+  figure{margin:12px 0 0;border:1px solid var(--rule);background:#fff}
+  .figtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:5px 10px;
+    background:#dfe6ee;background-image:linear-gradient(to bottom,#eaf0f6,#cfd8e2);border-bottom:1px solid var(--rule)}
+  .readout{display:flex;align-items:baseline;gap:6px}
+  .readout .big{font-family:var(--serif);font-size:20px;font-weight:bold;color:var(--less);line-height:1}
+  .readout .lbl{font-size:11px;font-weight:bold;color:var(--navy)}
+  .toggle{display:inline-flex}
+  .toggle button{font-family:var(--sans);font-size:10px;font-weight:bold;padding:3px 9px;cursor:pointer;color:#333;
+    background:#f0f0f0;background-image:linear-gradient(to bottom,#f8f8f8,#dcdcdc);border:1px solid #999;border-radius:0}
+  .toggle button:first-child{border-radius:3px 0 0 3px}
+  .toggle button+button{border-left:0;border-radius:0 3px 3px 0}
+  .toggle button[aria-pressed="true"]{background:#003366;background-image:none;color:#fff;border-color:#001f3f}
+  .plot{position:relative;background:#fbfcfd;padding:6px 64px 6px 18px}
+  .plot svg{display:block;width:100%;height:auto;overflow:visible}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:10px;color:#444;padding:5px 10px;border-top:1px dotted #ccc}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
   .legend i{width:14px;height:3px;flex:none}
-  .legend i.sq{width:11px;height:11px}
-  figcaption{font-size:var(--s1);color:var(--muted);max-width:76ch;line-height:1.5}
-  .tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
-    background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:var(--s0);
-    padding:.45rem .6rem;line-height:1.5;white-space:pre;transform:translate(-50%,-118%);z-index:5}
-
-  .scroll{overflow-x:auto;border-block:1px solid var(--rule)}
-  table{border-collapse:collapse;width:100%;font-family:var(--mono);
-    font-size:var(--s1);font-variant-numeric:tabular-nums}
-  caption{text-align:left;font-family:var(--mono);font-size:var(--s0);
-    color:var(--muted);padding:0 0 .7rem}
-  th,td{padding:.55rem .85rem;text-align:right;white-space:nowrap;border-top:1px solid var(--rule-soft)}
-  thead th{border-top:0;border-bottom:1px solid var(--rule);font-weight:600;color:var(--muted);
-    font-size:var(--s0);}
-  th:first-child,td:first-child{text-align:left;padding-left:0}
-  td:last-child,th:last-child{padding-right:0}
-  tr.mark td{background:var(--rule-soft)}
-  .up{color:var(--more)}.dn{color:var(--less)}.const{color:var(--accent)}
-
-  .callout{border-left:2px solid var(--accent);padding:.15rem 0 .15rem 1.35rem;
-    display:flex;flex-direction:column;gap:.7rem}
-  .eqn{font-family:var(--mono);font-size:1.0625rem;background:var(--surface);
-    border:1px solid var(--rule);padding:1.15rem 1.25rem;overflow-x:auto;
-    line-height:1.7;text-align:center}
-  .eqn b{color:var(--accent);font-weight:600}
-  .kicker{font-family:var(--mono);font-size:var(--s0);
-    color:var(--muted)}
-  ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.8rem}
-  li::marker{color:var(--accent)}
-  footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--rule);
-    font-size:var(--s1);color:var(--muted);display:flex;flex-direction:column;gap:.8rem}
-
-  @media (max-width:640px){
-    :root{--s6:2.4rem;--s5:2rem;--s4:1.55rem;--s3:1.2rem;--s2:1rem}
-    .mast{padding-top:3rem}
-  }
-  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
-  @media print{body{background:#fff;padding:0}.toggle{display:none}}
+  .legend i.sq{width:9px;height:9px;border:1px solid rgba(0,0,0,.3)}
+  figcaption{font-size:11px;color:#444;padding:6px 10px 8px;background:var(--beige);border-top:1px solid var(--beige-rule);font-style:italic}
+  .tip{position:absolute;pointer-events:none;opacity:0;background:#ffffe1;color:#222;border:1px solid #777;
+    font-size:10px;padding:3px 6px;line-height:1.45;white-space:pre;transform:translate(-50%,-118%);z-index:5;box-shadow:1px 1px 2px rgba(0,0,0,.2)}
+  .scroll{overflow-x:auto}
+  .content table:not(.findings){border:1px solid var(--rule);border-collapse:collapse;width:100%;margin:10px 0 4px;background:#fff;font-variant-numeric:tabular-nums}
+  caption{text-align:left;font-family:var(--serif);font-size:12px;font-weight:bold;color:var(--navy);padding:0 0 4px}
+  .content table:not(.findings) th,.content table:not(.findings) td{border:1px solid var(--rule-soft);padding:4px 7px;text-align:right;white-space:nowrap;font-size:11px}
+  .content table:not(.findings) th{background:#dfe6ee;background-image:linear-gradient(to bottom,#eaf0f6,#cfd8e2);color:var(--navy)}
+  .content table:not(.findings) th:first-child,.content table:not(.findings) td:first-child{text-align:left}
+  .content table:not(.findings) tr:nth-child(even) td{background:#f6f8fa}
+  .content table:not(.findings) tr.mark td{background:#fffbe6;font-weight:bold}
+  .up{color:var(--more)}.dn{color:var(--less)}.const{color:var(--navy);font-weight:bold}
+  .callout{background:#fffbe6;border:1px solid #e0c07f;color:#4d3300;padding:8px 12px;margin:4px 0 10px}
+  .callout p{margin:0}
+  .eqn{font-family:var(--serif);font-size:14px;background:#f5f7f9;border:1px solid #cfd8e2;padding:10px 12px;overflow-x:auto;text-align:center;margin:0 0 10px}
+  .eqn b{color:var(--blue)}
+  .kicker{font-weight:bold;color:var(--navy)}
+  section ul{margin:0;padding-left:18px}
+  section li{margin-bottom:8px;max-width:72ch}
+  section footer{margin-top:16px;padding-top:8px;border-top:1px dotted #bbb;font-size:10px;color:#666}
+  section footer p{margin:0 0 4px}
+  .findings td{font-size:11px;padding:2px 0;vertical-align:top}
+  .findings td.n{font-family:var(--serif);font-size:14px;font-weight:bold;color:var(--navy);white-space:nowrap;padding-right:8px}
+  @media print{body{background:#fff}.toggle,.topbar,.tabs{display:none}}
 </style>
 </head>
 <body>
-<header class="labbar">
-  <div class="labbar-in">
-    <a class="mark" href="../" aria-label="Portland Housing Lab home">
-      <img src="../assets/mark.svg" alt="" width="22" height="22"><span>Portland Housing Lab</span>
-    </a>
-    <nav aria-label="Sections">
-      <a href="../">Overview</a>
-      <a href="../simulator/">Rent simulator</a>
-      <a href="./" aria-current="page">Land value tax</a>
-    </nav>
+<div class="site">
+  <div class="topbar">
+    <span>A companion to <a href="https://ohutchb-1776.github.io/PortlandProblems/">Portland Problems</a></span>
+    <span>Independent housing research &middot; Portland, Maine
+      <a href="https://www.portlandmaine.gov/" target="_blank" rel="noopener">portlandmaine.gov</a>
+      <a href="https://assessors.portlandmaine.gov" target="_blank" rel="noopener">City Assessor</a>
+    </span>
   </div>
-</header>
+  <div class="masthead">
+    <a class="masthead-title" href="../">Portland Housing Lab
+      <span class="masthead-sub">Who gets to stay in Portland, and who pays for it.</span>
+    </a>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="../">Overview</a><a href="../simulator/">Rent Simulator</a><a href="./" aria-current="page">Land Value Tax</a>
+  </nav>
+  <div class="crumbs"><a href="../">Home</a> &raquo; Land Value Tax</div>
+  <div class="content"><div class="two-col"><div class="main">
 
 <header class="mast col">
   <div class="stack">
@@ -142,7 +109,7 @@
 
 <main>
 
-<section class="col">
+<section class="col" id="q">
   <div class="shead"><span class="eyebrow">The question</span>
     <h2>Can a gentler ratio spare homeowners?</h2></div>
   <div class="body-flow">
@@ -152,7 +119,7 @@
   </div>
 </section>
 
-<section class="wide">
+<section class="wide" id="finding">
   <div class="col shead"><span class="eyebrow">The finding</span>
     <h2>A fixed distribution and a moving line</h2></div>
   <div class="col body-flow">
@@ -179,7 +146,7 @@
   </figure>
 </section>
 
-<section class="wide">
+<section class="wide" id="why">
   <div class="col shead"><span class="eyebrow">Why the ratio is powerless</span>
     <h2>Two curves soar. One line refuses to move.</h2></div>
   <div class="col body-flow">
@@ -218,7 +185,7 @@
   <p class="col" style="margin-top:1rem;font-size:var(--s1);color:var(--muted)">Portland&rsquo;s single-family stock sits at a <span class="num">0.3086</span> land share against a <span class="num">0.2716</span> break-even. It is on the wrong side of the line at every setting. The only ratio that spares it is 1:1 &mdash; which is the tax Portland already has.</p>
 </section>
 
-<section class="wide">
+<section class="wide" id="works">
   <div class="col shead"><span class="eyebrow">What does work</span>
     <h2>Portland assesses every condominium at exactly 20% land</h2></div>
   <div class="col body-flow">
@@ -253,7 +220,7 @@
   </div>
 </section>
 
-<section class="col">
+<section class="col" id="statute">
   <div class="shead"><span class="eyebrow">A gap in the statute</span>
     <h2>Maine never had to decide where the homestead exemption comes from</h2></div>
   <div class="body-flow">
@@ -296,7 +263,7 @@
   </div>
 </section>
 
-<section class="col">
+<section class="col" id="weak">
   <div class="shead"><span class="eyebrow">Where this is weakest</span>
     <h2>Three things that cut against the finding</h2></div>
   <ul>
@@ -306,7 +273,7 @@
   </ul>
 </section>
 
-<section class="wide">
+<section class="wide" id="check">
   <div class="col shead"><span class="eyebrow">Sanity check</span>
     <h2>The biggest movers are what you&rsquo;d hope</h2></div>
   <div class="col body-flow">
@@ -330,7 +297,7 @@
   <p class="col" style="margin-top:1rem;font-size:var(--s1);color:var(--muted)">Of the hundred largest dollar increases, 25 are vacant land and 18 are parking. Most of the remainder are strip retail with large parking aprons. Nothing unexpected surfaced &mdash; which is the best available evidence that the land assessments are sound.</p>
 </section>
 
-<section class="col">
+<section class="col" id="built">
   <div class="shead"><span class="eyebrow">Provenance</span><h2>How this was built</h2></div>
   <div class="body-flow">
     <p><span class="kicker">Values</span><br>City of Portland FY26 Real Estate Commitment Book, 24,763 parcels. The city GIS layer of current land and building values was rejected: despite its column names it holds a pre-2021 revaluation snapshot at <span class="num">$7.9B</span> against the FY26 taxable base of <span class="num">$19.7B</span>, and would have quietly corrupted the land/building split the entire model rests on. It was used for parcel geometry only.</p>
@@ -344,7 +311,39 @@
   </footer>
 </section>
 
-</main>
+ </main>
+</div>
+  <div class="side">
+    <div class="sidebox"><h3>Key findings</h3>
+      <table class="findings" style="width:100%;border-collapse:collapse"><tbody>
+        <tr><td class="n">40.5%</td><td>of single-family homes pay less, at every split ratio</td></tr>
+        <tr><td class="n">+3.5%</td><td>median single-family change at 4:1, as assessed</td></tr>
+        <tr><td class="n">50.9%</td><td>pay less once condo land is assessed like other parcels</td></tr>
+        <tr><td class="n">+112%</td><td>vacant land still pays at 4:1 after the fix</td></tr>
+      </tbody></table>
+    </div>
+    <div class="sidebox"><h3>On this page</h3><ul>
+      <li><a href="#q">The question</a></li>
+      <li><a href="#finding">The finding</a></li>
+      <li><a href="#why">Why the ratio is powerless</a></li>
+      <li><a href="#works">What does work</a></li>
+      <li><a href="#statute">A gap in the statute</a></li>
+      <li><a href="#weak">Where this is weakest</a></li>
+      <li><a href="#check">Sanity check</a></li>
+      <li><a href="#built">How this was built</a></li>
+    </ul></div>
+    <div class="sidebox"><h3>Data &amp; Tools</h3><ul>
+      <li><a href="https://assessors.portlandmaine.gov" target="_blank" rel="noopener">FY26 Commitment Book</a></li>
+      <li><a href="https://github.com/gregmiller00/LVTShift" target="_blank" rel="noopener">LVTShift toolkit</a></li>
+      <li><a href="../simulator/">Rent Simulator</a></li>
+    </ul></div>
+  </div></div></div>
+  <div class="footer">
+    <p><strong>Not an official City of Portland website.</strong> Independent research. Always confirm tax details with the City Assessor.</p>
+    <p>Official site: <a href="https://www.portlandmaine.gov/" target="_blank" rel="noopener">portlandmaine.gov</a> &middot; Civic guide: <a href="https://ohutchb-1776.github.io/PortlandProblems/">Portland Problems</a></p>
+    <p class="small">&copy; 2026 Portland Housing Lab &middot; Last updated December 14, 2026</p>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -374,7 +373,7 @@ const F1=(()=>{
     for(let g=0;g<=4;g++){
       const gv=maxV*g/4;
       svg.appendChild(E('line',{x1:ML,x2:ML+PW,y1:y(gv),y2:y(gv),stroke:'var(--rule)','stroke-width':1,opacity:g?0.5:1}));
-      const t=E('text',{x:ML-10,y:y(gv)+4,'text-anchor':'end',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      const t=E('text',{x:ML-10,y:y(gv)+4,'text-anchor':'end',fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16});
       t.textContent=Math.round(gv);svg.appendChild(t);
     }
     for(let i=0;i<NB;i++){
@@ -385,19 +384,19 @@ const F1=(()=>{
     }
     for(let t=0;t<=1.0001;t+=0.1){
       svg.appendChild(E('line',{x1:x(t),x2:x(t),y1:MT+PH,y2:MT+PH+5,stroke:'var(--rule)','stroke-width':1}));
-      const l=E('text',{x:x(t),y:MT+PH+21,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      const l=E('text',{x:x(t),y:MT+PH+21,'text-anchor':'middle',fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16});
       l.textContent=t.toFixed(1);svg.appendChild(l);
     }
-    const ax=E('text',{x:ML+PW/2,y:H-8,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    const ax=E('text',{x:ML+PW/2,y:H-8,'text-anchor':'middle',fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16,'font-weight':500});
     ax.textContent='Land share of taxable value';svg.appendChild(ax);
-    const ay=E('text',{x:ML,y:MT-12,'text-anchor':'start',fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    const ay=E('text',{x:ML,y:MT-12,'text-anchor':'start',fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16,'font-weight':500});
     ay.textContent='Parcels';svg.appendChild(ay);
     const mx=x(DATA.assessed.medLS);
     svg.appendChild(E('line',{x1:mx,x2:mx,y1:MT+14,y2:MT+PH,stroke:'var(--ink)','stroke-width':1,'stroke-dasharray':'2 4',opacity:.45}));
-    const ml=E('text',{x:mx,y:MT+8,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':10.5});
+    const ml=E('text',{x:mx,y:MT+8,'text-anchor':'middle',fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16});
     ml.textContent='median 0.2930';svg.appendChild(ml);
     thr=E('line',{y1:MT-14,y2:MT+PH+5,stroke:'var(--accent)','stroke-width':2.5});
-    thrLab=E('text',{y:MT-20,'text-anchor':'middle',fill:'var(--accent)','font-family':'var(--mono)','font-size':12,'font-weight':600});
+    thrLab=E('text',{y:MT-20,'text-anchor':'middle',fill:'var(--accent)','font-family':'Verdana, Geneva, sans-serif','font-size':17,'font-weight':600});
     thr.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
     thrLab.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
     svg.appendChild(thr);svg.appendChild(thrLab);
@@ -432,24 +431,24 @@ const F2=(()=>{
   function build(){
     [-0,50,100,150,200].forEach(v=>{
       svg.appendChild(E('line',{x1:ML,x2:ML+PW,y1:yt(v),y2:yt(v),stroke:'var(--rule)','stroke-width':v===0?1.5:1,opacity:v===0?1:.5}));
-      const t=E('text',{x:ML-10,y:yt(v)+4,'text-anchor':'end',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      const t=E('text',{x:ML-10,y:yt(v)+4,'text-anchor':'end',fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16});
       t.textContent=(v>0?'+':'')+v+'%';svg.appendChild(t);
     });
     [40,50,60].forEach(v=>{
       svg.appendChild(E('line',{x1:ML,x2:ML+PW,y1:yb(v),y2:yb(v),stroke:'var(--rule)','stroke-width':1,opacity:.5}));
-      const t=E('text',{x:ML-10,y:yb(v)+4,'text-anchor':'end',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      const t=E('text',{x:ML-10,y:yb(v)+4,'text-anchor':'end',fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16});
       t.textContent=v+'%';svg.appendChild(t);
     });
     for(let s=30;s<=90;s+=10){
       svg.appendChild(E('line',{x1:x(s),x2:x(s),y1:BY+BH,y2:BY+BH+5,stroke:'var(--rule)','stroke-width':1}));
-      const l=E('text',{x:x(s),y:BY+BH+21,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      const l=E('text',{x:x(s),y:BY+BH+21,'text-anchor':'middle',fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16});
       l.textContent=s+'%';svg.appendChild(l);
     }
-    const ax=E('text',{x:ML+PW/2,y:BY+BH+42,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    const ax=E('text',{x:ML+PW/2,y:BY+BH+42,'text-anchor':'middle',fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16,'font-weight':500});
     ax.textContent='Share of the levy raised from land';svg.appendChild(ax);
-    const h1=E('text',{x:ML,y:TY-12,fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    const h1=E('text',{x:ML,y:TY-12,fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16,'font-weight':500});
     h1.textContent='Median change in tax bill';svg.appendChild(h1);
-    const h2=E('text',{x:ML,y:BY-12,fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    const h2=E('text',{x:ML,y:BY-12,fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16,'font-weight':500});
     h2.textContent='Share of single-family parcels paying less';svg.appendChild(h2);
     cross=E('line',{y1:TY,y2:BY+BH,stroke:'var(--ink)','stroke-width':1,opacity:0,'stroke-dasharray':'3 3'});
     svg.appendChild(cross);
@@ -457,12 +456,12 @@ const F2=(()=>{
       const p=E('path',{fill:'none',stroke:S[k].c,'stroke-width':k==='sfr'?2.6:2,'stroke-linejoin':'round','stroke-linecap':'round'});
       if(S[k].d)p.setAttribute('stroke-dasharray',S[k].d);
       svg.appendChild(p);paths[k]=p;
-      const l=E('text',{x:ML+PW+10,fill:'var(--muted)','font-family':'var(--mono)','font-size':11.5,'dominant-baseline':'middle'});
+      const l=E('text',{x:ML+PW+10,fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16.5,'dominant-baseline':'middle'});
       l.textContent=S[k].n;svg.appendChild(l);labels[k]=l;
     }
     lessPath=E('path',{fill:'none',stroke:'var(--accent)','stroke-width':2.6,'stroke-linecap':'round'});
     svg.appendChild(lessPath);
-    lessLab=E('text',{x:ML+PW+10,fill:'var(--accent)','font-family':'var(--mono)','font-size':11.5,'font-weight':600,'dominant-baseline':'middle'});
+    lessLab=E('text',{x:ML+PW+10,fill:'var(--accent)','font-family':'Verdana, Geneva, sans-serif','font-size':16.5,'font-weight':600,'dominant-baseline':'middle'});
     svg.appendChild(lessLab);
     svg.addEventListener('mousemove',ev=>{
       const r=svg.getBoundingClientRect(),sx=(ev.clientX-r.left)/r.width*W;
@@ -492,19 +491,19 @@ const F3=(()=>{
   function build(){
     for(let t=0;t<=1.0001;t+=0.2){
       svg.appendChild(E('line',{x1:x(t),x2:x(t),y1:MT-6,y2:MT+PH,stroke:'var(--rule)','stroke-width':1,opacity:.5}));
-      const l=E('text',{x:x(t),y:MT+PH+20,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      const l=E('text',{x:x(t),y:MT+PH+20,'text-anchor':'middle',fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16});
       l.textContent=t.toFixed(1);svg.appendChild(l);
     }
-    const ax=E('text',{x:ML+PW/2,y:H-10,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    const ax=E('text',{x:ML+PW/2,y:H-10,'text-anchor':'middle',fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16,'font-weight':500});
     ax.textContent='Land share of taxable value';svg.appendChild(ax);
     order.forEach((name,i)=>{
       const cy=MT+i*RH+RH/2;
-      const lab=E('text',{x:ML-14,y:cy+4,'text-anchor':'end',fill:'var(--ink)','font-family':'var(--mono)','font-size':11.5});
+      const lab=E('text',{x:ML-14,y:cy+4,'text-anchor':'end',fill:'var(--ink)','font-family':'Verdana, Geneva, sans-serif','font-size':16.5});
       lab.textContent=name.length>26?name.slice(0,25)+'…':name;svg.appendChild(lab);
       const bar=E('rect',{y:cy-4,height:8,rx:4});bar.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
       const dot=E('circle',{cy:cy,r:5,stroke:'var(--surface)','stroke-width':2});
       dot.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
-      const val=E('text',{y:cy+4,fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'dominant-baseline':'middle'});
+      const val=E('text',{y:cy+4,fill:'var(--muted)','font-family':'Verdana, Geneva, sans-serif','font-size':16,'dominant-baseline':'middle'});
       val.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
       const hit=E('rect',{x:ML,y:cy-RH/2,width:PW,height:RH,fill:'transparent'});
       hit.dataset.name=name;
@@ -512,7 +511,7 @@ const F3=(()=>{
       rows[name]={bar,dot,val};
     });
     thr=E('line',{y1:MT-16,y2:MT+PH+4,stroke:'var(--accent)','stroke-width':2.5});
-    thrLab=E('text',{y:MT-22,'text-anchor':'middle',fill:'var(--accent)','font-family':'var(--mono)','font-size':12,'font-weight':600});
+    thrLab=E('text',{y:MT-22,'text-anchor':'middle',fill:'var(--accent)','font-family':'Verdana, Geneva, sans-serif','font-size':17,'font-weight':600});
     thr.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
     thrLab.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
     svg.appendChild(thr);svg.appendChild(thrLab);

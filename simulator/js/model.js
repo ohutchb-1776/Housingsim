@@ -57,15 +57,15 @@
   };
 
   const POLICIES = [
-    { id: "sq",   name: "Status Quo",         color: "#7b8884", zoningRelief: 0.0, publicUnits: 0,   tenantProtection: 1.00, constructionPenalty: 1.00,
+    { id: "sq",   name: "Status Quo",         color: "#6f6f6f", zoningRelief: 0.0, publicUnits: 0,   tenantProtection: 1.00, constructionPenalty: 1.00,
       desc: "Current rules continue." },
-    { id: "zone", name: "Zoning Reform",      color: "#2f7fc1", zoningRelief: 0.5, publicUnits: 0,   tenantProtection: 1.00, constructionPenalty: 1.00,
+    { id: "zone", name: "Zoning Reform",      color: "#1e4e8c", zoningRelief: 0.5, publicUnits: 0,   tenantProtection: 1.00, constructionPenalty: 1.00,
       desc: "Zoning restrictiveness cut in half, so more market-rate housing gets built." },
-    { id: "pub",  name: "Public Housing",     color: "#2e9a68", zoningRelief: 0.0, publicUnits: 150, tenantProtection: 1.00, constructionPenalty: 1.00,
+    { id: "pub",  name: "Public Housing",     color: "#3a7a2c", zoningRelief: 0.0, publicUnits: 150, tenantProtection: 1.00, constructionPenalty: 1.00,
       desc: "150 public units started per year, rented to low-income households at 30% of income." },
-    { id: "ten",  name: "Tenant Protections", color: "#d08a2e", zoningRelief: 0.0, publicUnits: 0,   tenantProtection: 0.45, constructionPenalty: 0.90,
+    { id: "ten",  name: "Tenant Protections", color: "#b06d0a", zoningRelief: 0.0, publicUnits: 0,   tenantProtection: 0.45, constructionPenalty: 0.90,
       desc: "Displacement risk cut 55% (just-cause eviction, rent stabilization), with 10% less construction." },
-    { id: "comb", name: "Combined Policy",    color: "#8a5fc8", zoningRelief: 0.5, publicUnits: 150, tenantProtection: 0.45, constructionPenalty: 0.90,
+    { id: "comb", name: "Combined Policy",    color: "#7a3d8c", zoningRelief: 0.5, publicUnits: 150, tenantProtection: 0.45, constructionPenalty: 0.90,
       desc: "All three together." },
   ];
 

@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rent and displacement simulator — Portland Housing Lab</title>
   <meta name="description" content="An interactive Monte Carlo simulation of rents, rent burden, and displacement in five Portland, Maine neighborhoods under different housing policies." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="../assets/lab.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <link rel="stylesheet" href="css/style.css" />
@@ -14,47 +12,33 @@
 </head>
 <body>
 
-<header class="labbar">
-  <div class="labbar-in">
-    <a class="mark" href="../" aria-label="Portland Housing Lab home">
-      <img src="../assets/mark.svg" alt="" width="22" height="22"><span>Portland Housing Lab</span>
+<div class="site">
+  <div class="topbar">
+    <span>A companion to <a href="https://ohutchb-1776.github.io/PortlandProblems/">Portland Problems</a></span>
+    <span>Independent housing research &middot; Portland, Maine
+      <a href="https://www.portlandmaine.gov/" target="_blank" rel="noopener">portlandmaine.gov</a>
+      <a href="https://assessors.portlandmaine.gov" target="_blank" rel="noopener">City Assessor</a>
+    </span>
+  </div>
+  <div class="masthead">
+    <a class="masthead-title" href="../">Portland Housing Lab
+      <span class="masthead-sub">Who gets to stay in Portland, and who pays for it.</span>
     </a>
-    <nav aria-label="Sections">
-      <a href="../">Overview</a>
-      <a href="./" aria-current="page">Rent simulator</a>
-      <a href="../lvt/">Land value tax</a>
-    </nav>
   </div>
-</header>
+  <nav class="tabs" aria-label="Sections">
+    <a href="../">Overview</a><a href="./" aria-current="page">Rent Simulator</a><a href="../lvt/">Land Value Tax</a>
+  </nav>
+  <div class="crumbs"><a href="../">Home</a> &raquo; Rent Simulator</div>
+  <nav class="onpage sticky" aria-label="On this page">
+    <strong>On this page:</strong>
+    <a href="#run">Run</a><a href="#results">Results</a><a href="#method">How it works</a><a href="#inside">Inside one run</a><a href="#sensitivity">Sensitivity</a><a href="#convergence">Convergence</a><a href="#inputs">Inputs</a><a href="#limits">Limitations</a>
+  </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <p class="kind">Monte Carlo simulation of five neighborhoods under five policies</p>
-    <h1>Who can afford Portland?</h1>
-    <p class="lede">
-      Nobody knows exactly what rents will be in 20 years. So instead of making one forecast, this model
-      plays out the future <strong>hundreds of times</strong>, each with different random luck: recessions,
-      demand swings, wage shocks, and uncertainty about how the housing market itself behaves.
-      The spread of outcomes shows what's likely, what's possible, and which policies change the odds.
-    </p>
-    <p class="byline">By Omari Brent. <span class="warn-inline">Starting inputs are illustrative assumptions, not verified Portland data.</span></p>
-  </div>
-</header>
+<main class="content">
+  <h1>Who can afford Portland? A rent and displacement simulator</h1>
+  <p class="lede">Nobody knows exactly what rents will be in 20 years. So instead of making one forecast, this model plays out the future <strong>hundreds of times</strong>, each with different random luck: recessions, demand swings, wage shocks, and uncertainty about how the housing market itself behaves. The spread of outcomes shows what&rsquo;s likely, what&rsquo;s possible, and which policies change the odds.</p>
+  <div class="notice"><strong>Please note:</strong> starting rents, households and incomes are illustrative assumptions, not verified Portland data. The ranking of policies and the shape of the trade-offs mean more than the dollar amounts. By Omari Brent.</div>
 
-<nav class="topnav">
-  <div class="wrap">
-    <a href="#run">Run</a>
-    <a href="#results">Results</a>
-    <a href="#method">How it works</a>
-    <a href="#inside">Inside one run</a>
-    <a href="#sensitivity">Sensitivity</a>
-    <a href="#convergence">Convergence</a>
-    <a href="#inputs">Inputs</a>
-    <a href="#limits">Limitations</a>
-  </div>
-</nav>
-
-<main class="wrap">
 
   <!-- ============ RUN ============ -->
   <section id="run" class="panel run-panel">
@@ -68,10 +52,10 @@
         <input id="in-years" type="number" min="5" max="40" value="20" />
       </label>
       <label>Random seed
-        <span class="seed-row"><input id="in-seed" type="number" value="42" /><button id="btn-dice" class="ghost" title="New random seed" aria-label="New random seed">New</button></span>
+        <span class="seed-row"><input id="in-seed" type="number" value="42" /><button id="btn-dice" class="btn" title="New random seed" aria-label="New random seed">New</button></span>
       </label>
       <label class="check"><input id="in-custom" type="checkbox" /> Add my own policy</label>
-      <button id="btn-run" class="primary">Run simulation</button>
+      <button id="btn-run" class="btn btn-primary">Run simulation</button>
     </div>
 
     <div id="custom-policy" class="custom-policy hidden">
@@ -158,7 +142,7 @@
 
     <div class="panel">
       <h3>Full results table</h3>
-      <p class="muted small">Final year. Each cell: median, with 10th–90th percentile range. <button id="btn-csv" class="ghost small-btn">Download all results (CSV)</button></p>
+      <p class="muted small">Final year. Each cell: median, with 10th–90th percentile range. <button id="btn-csv" class="btn small-btn">Download all results (CSV)</button></p>
       <div id="table-results" class="table-wrap"></div>
     </div>
   </section>
@@ -222,13 +206,13 @@
       <div class="eq-block">
         <h4>B. Housing demand</h4>
         <p>$D_{g,n,t}$ is the number of group-$g$ households that want to live in neighborhood $n$. It grows with the neighborhood's popularity, plus random citywide and local shocks, and shrinks when rents outpace inflation:</p>
-        $$D_{g,n,t} = D_{g,n,t-1}\Big(1 + \mu_n + a_g + \color{#d07a2a}{\varepsilon^{\text{city}}_t} + \color{#d07a2a}{\varepsilon^{\text{local}}_{n,t}} - \eta\, r_{n,t-1} - 0.01R_t\Big)$$
+        $$D_{g,n,t} = D_{g,n,t-1}\Big(1 + \mu_n + a_g + \color{#c0560f}{\varepsilon^{\text{city}}_t} + \color{#c0560f}{\varepsilon^{\text{local}}_{n,t}} - \eta\, r_{n,t-1} - 0.01R_t\Big)$$
         <p>$\mu_n$ = baseline demand growth, $a_g$ = group adjustment (higher earners growing faster), $r_{n,t-1}$ = last year's real rent growth, $\eta$ = demand elasticity, $\varepsilon \sim \mathcal{N}(0,\ 0.005^2)$.</p>
       </div>
 
       <div class="eq-block">
         <h4>C. Incomes</h4>
-        $$Y_{g,n,t} = Y_{g,n,t-1}\Big(1 + \gamma_g + \color{#d07a2a}{\omega_t} + \color{#d07a2a}{\omega_{g,n,t}} - 0.03R_t\Big), \qquad \omega \sim \mathcal{N}(0,\ 0.012^2)$$
+        $$Y_{g,n,t} = Y_{g,n,t-1}\Big(1 + \gamma_g + \color{#c0560f}{\omega_t} + \color{#c0560f}{\omega_{g,n,t}} - 0.03R_t\Big), \qquad \omega \sim \mathcal{N}(0,\ 0.012^2)$$
         <p>$Y_{g,n,t}$ is the group's median income. Incomes vary <em>within</em> each group too (lognormal with spread $\sigma$). The model represents that spread with $K=25$ evenly spaced income levels:</p>
         $$y_{k} = Y_{g,n,t}\, e^{\sigma z_k}, \qquad z_k = \Phi^{-1}\!\left(\tfrac{k+0.5}{K}\right), \quad k = 0,\dots,24$$
         <p>This means "share of households" can be computed directly: each income level stands for 1/25 = 4% of the group.</p>
@@ -246,7 +230,7 @@
         <h4>E. Displacement</h4>
         <p>Rent burden for each income level is $b_k = 12P_{n,t}/y_k$. The yearly chance of being forced out rises with burden above 30%:</p>
         $$p_{g,n,t} = s_g\cdot\tau\cdot\frac{1}{K}\sum_{k}\min\!\Big(0.002 + \beta\max(b_k - 0.30,\ 0),\ 0.15\Big)$$
-        $$\color{#d07a2a}{\text{Displaced}_{g,n,t} \sim \text{Binomial}\big(H_{g,n,t},\ p_{g,n,t}\big)}$$
+        $$\color{#c0560f}{\text{Displaced}_{g,n,t} \sim \text{Binomial}\big(H_{g,n,t},\ p_{g,n,t}\big)}$$
         <p>$s_g$ = how sensitive the group is to cost pressure (1.0 for low income, 0.1 for high), $\tau$ = the policy's displacement multiplier, scaled by how well protections work: $\tau = 1-(1-\tau_{\text{policy}})\,e$. Each household is effectively a coin flip with probability $p$; the binomial distribution counts how many "lose".</p>
       </div>
 
@@ -261,7 +245,7 @@
         <h4>G. Rents</h4>
         <p>Rents rise with <em>effective</em> demand (people who live there or could qualify to) relative to supply, measured against a healthy 5% vacancy:</p>
         $$\text{Tightness}_{n,t} = \frac{H^{\text{mkt}}_{n,t} + \sum_g W_{g,n,t}\,q_{g,n,t}}{U_{n,t}} - 0.95$$
-        $$P_{n,t} = P_{n,t-1}\Big(1 + \pi + \theta\cdot\text{Tightness}_{n,t} + \color{#d07a2a}{\varepsilon^{\text{rent}}_{n,t}}\Big), \qquad \pi = 2.5\%,\ \ \varepsilon^{\text{rent}} \sim \mathcal{N}(0,\ 0.015^2)$$
+        $$P_{n,t} = P_{n,t-1}\Big(1 + \pi + \theta\cdot\text{Tightness}_{n,t} + \color{#c0560f}{\varepsilon^{\text{rent}}_{n,t}}\Big), \qquad \pi = 2.5\%,\ \ \varepsilon^{\text{rent}} \sim \mathcal{N}(0,\ 0.015^2)$$
         <p>Yearly rent growth is capped between −10% and +25%.</p>
       </div>
 
@@ -291,9 +275,9 @@
       <div class="controls wrap-controls">
         <label>Policy <select id="sel-run-policy"></select></label>
         <label>Run # <input id="in-run" type="number" min="0" value="0" /></label>
-        <button id="btn-run-rand" class="ghost">Random run</button>
-        <button id="btn-run-worst" class="ghost">Highest-rent run</button>
-        <button id="btn-run-best" class="ghost">Lowest-rent run</button>
+        <button id="btn-run-rand" class="btn">Random run</button>
+        <button id="btn-run-worst" class="btn">Highest-rent run</button>
+        <button id="btn-run-best" class="btn">Lowest-rent run</button>
       </div>
       <div id="run-params" class="param-chips"></div>
       <div id="chart-run" class="chart"></div>
@@ -351,7 +335,7 @@
       <div id="table-groups" class="table-wrap"></div>
       <h3>Policies</h3>
       <div id="table-policies" class="table-wrap"></div>
-      <button id="btn-reset" class="ghost">Reset inputs to defaults</button>
+      <button id="btn-reset" class="btn">Reset inputs to defaults</button>
     </div>
   </section>
 
@@ -372,12 +356,11 @@
 
 </main>
 
-<footer class="labfoot">
-  <div class="labfoot-in">
-    <p>Runs entirely in your browser. The engine is <code>simulator/js/model.js</code> and random numbers are in <code>simulator/js/rng.js</code>, both on <a href="https://github.com/ohutchb-1776/Housingsim">GitHub</a>.</p>
-    <p>Random generator: xoshiro128** seeded per run with SplitMix32. Normal draws: inverse-CDF (Acklam). Charts: Plotly. Math: KaTeX.</p>
-  </div>
-</footer>
+<footer class="footer">
+    <p><strong>Not an official City of Portland website.</strong> Runs entirely in your browser. The engine is <code>simulator/js/model.js</code> and random numbers are in <code>simulator/js/rng.js</code>, both on <a href="https://github.com/ohutchb-1776/Housingsim">GitHub</a>.</p>
+    <p class="small">Random generator: xoshiro128** seeded per run with SplitMix32 &middot; Normal draws: inverse-CDF (Acklam) &middot; Charts: Plotly &middot; Math: KaTeX</p>
+  </footer>
+</div>
 
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>

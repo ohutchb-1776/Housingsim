@@ -3,168 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portland Housing Lab — who gets to stay, and who pays</title>
+<title>Portland Housing Lab — Portland, Maine housing research</title>
 <meta name="description" content="Two independent models of housing in Portland, Maine: a Monte Carlo rent and displacement simulator, and a land value tax analysis of the FY26 tax roll.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/lab.css">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <style>
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.62 var(--serif); -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
-  h1, h2, h3 { font-weight: 500; line-height: 1.12; margin: 0; text-wrap: balance; }
-  p { margin: 0; }
-  a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  .num { font-family: var(--sans); font-variant-numeric: tabular-nums; }
-
-  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; padding: 72px 0 64px; }
-  .hero h1 { font-size: clamp(40px, 5.4vw, 68px); letter-spacing: -.025em; font-weight: 400; }
-  .hero h1 em { font-style: italic; }
-  .hero .lede { margin-top: 24px; font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 34ch; }
-  .hero .by { margin-top: 28px; font: 500 14.5px/1.5 var(--sans); color: var(--muted); }
-  .hero .by a { color: var(--ink); }
-
-  .live { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 20px 20px 16px; }
-  .live-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px 16px; font-family: var(--sans); }
-  .live-head > div { flex: 1 1 240px; }
-  .live-head h2 { font: 600 15px/1.35 var(--sans); }
-  .live-head p { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
-  .rerun {
-    font: 600 13.5px var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--rule);
-    border-radius: 4px; padding: 7px 12px; cursor: pointer; white-space: nowrap;
-  }
-  .rerun:hover { border-color: var(--accent); }
-  .rerun:disabled { opacity: .55; cursor: progress; }
-  #live-svg { display: block; width: 100%; height: auto; margin-top: 10px; }
-  #live-svg text { font-family: var(--sans); font-variant-numeric: tabular-nums; }
-  #live-svg .path { fill: none; stroke-width: 1; }
-  #live-svg .med { fill: none; stroke-width: 2.75; stroke-linecap: round; }
-  .draw #live-svg .path, .draw #live-svg .med { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.6s cubic-bezier(.3,.7,.2,1) forwards; }
-  .draw #live-svg .med { animation-delay: .5s; animation-duration: 1.2s; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .live-cap { margin-top: 10px; font: 14px/1.5 var(--sans); color: var(--muted); }
-  .live-cap b { color: var(--ink); font-weight: 600; }
-
-  .tools { border-top: 1px solid var(--ink); }
-  .tool {
-    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto; gap: 40px; align-items: start;
-    padding: 40px 0; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none;
-  }
-  .tool .kind { font: 600 14px/1.4 var(--sans); color: var(--accent); margin-bottom: 10px; }
-  .tool h2 { font-size: clamp(28px, 3vw, 38px); letter-spacing: -.015em; }
-  .tool .what { color: var(--muted); font-size: 17px; }
-  .tool .finding { margin-top: 14px; font-size: 18px; }
-  .tool .stat { display: flex; gap: 28px; margin-top: 20px; font-family: var(--sans); }
-  .tool .stat div { display: flex; flex-direction: column; }
-  .tool .stat b { font-size: 30px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
-  .tool .stat span { font-size: 13.5px; color: var(--muted); max-width: 18ch; line-height: 1.35; margin-top: 4px; }
-  .tool .go {
-    align-self: center; font: 600 15px var(--sans); color: var(--paper); background: var(--ink);
-    padding: 12px 18px; border-radius: 4px; white-space: nowrap;
-  }
-  .tool:hover .go { background: var(--accent); }
-  .tool:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-
-  .bridge { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto; gap: 40px; padding: 56px 0 0; }
-  .bridge h2 { font-size: 28px; letter-spacing: -.01em; }
-  .bridge .body { display: flex; flex-direction: column; gap: 16px; max-width: 62ch; }
-  .bridge .spacer { width: 120px; }
-
-  @media (max-width: 960px) {
-    .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 48px; }
-    .hero .lede { max-width: 52ch; }
-    .tool, .bridge { grid-template-columns: 1fr; gap: 16px; }
-    .tool .go { justify-self: start; }
-    .bridge .spacer { display: none; }
-  }
-  @media (max-width: 520px) { body { font-size: 17px; } .tool .stat { gap: 18px; } .tool .stat b { font-size: 25px; } }
+  #live-svg { display: block; width: 100%; height: auto; }
+  #live-svg text { font-family: Verdana, Geneva, Arial, sans-serif; }
+  .live-cap { font-size: 11px; color: #444; margin: 6px 0 0; }
+  .live-key { font-size: 11px; margin: 0 0 6px; }
+  .live-key span { display: inline-block; margin-right: 14px; }
+  .live-key i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; }
+  .findings td.n { font-family: Georgia, serif; font-size: 14px; font-weight: bold; color: #003366; white-space: nowrap; width: 1%; }
 </style>
 </head>
 <body>
-
-<header class="labbar">
-  <div class="labbar-in">
-    <a class="mark" href="./" aria-label="Portland Housing Lab home">
-      <img src="assets/mark.svg" alt="" width="22" height="22"><span>Portland Housing Lab</span>
-    </a>
-    <nav aria-label="Sections">
-      <a href="./" aria-current="page">Overview</a>
-      <a href="simulator/">Rent simulator</a>
-      <a href="lvt/">Land value tax</a>
-    </nav>
+<div class="site">
+  <div class="topbar">
+    <span>A companion to <a href="https://ohutchb-1776.github.io/PortlandProblems/">Portland Problems</a></span>
+    <span>Independent housing research &middot; Portland, Maine
+      <a href="https://www.portlandmaine.gov/" target="_blank" rel="noopener">portlandmaine.gov</a>
+      <a href="https://assessors.portlandmaine.gov" target="_blank" rel="noopener">City Assessor</a>
+    </span>
   </div>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <h1>Who gets to stay in Portland, and <em>who pays</em> for it?</h1>
-      <p class="lede">Two open models of housing in Portland, Maine. One simulates rents and displacement under five housing policies. The other runs a land value tax across all 23,068 parcels on the city&rsquo;s tax roll.</p>
-      <p class="by">By <a href="https://www.linkedin.com/in/omari-brent-836542364">Omari Brent</a>. Independent work, not affiliated with the City of Portland.</p>
-    </div>
-
-    <figure class="live" aria-labelledby="live-title" style="margin:0">
-      <div class="live-head">
-        <div>
-          <h2 id="live-title">Low-income share of residents, next 20 years</h2>
-          <p>Each thin line is one simulated future, computed in your browser just now.</p>
-        </div>
-        <button class="rerun" id="rerun" type="button">Run 120 new futures</button>
-      </div>
-      <svg id="live-svg" viewBox="0 0 640 330" role="img" aria-describedby="live-cap"></svg>
-      <figcaption class="live-cap" id="live-cap">Running the simulation&hellip;</figcaption>
-    </figure>
-  </section>
-
-  <section class="tools" aria-label="The two models">
-    <a class="tool" href="simulator/">
-      <div>
-        <p class="kind">Monte Carlo simulation</p>
-        <h2>Rent and displacement simulator</h2>
-      </div>
-      <div>
-        <p class="what">Plays out thousands of possible futures for five neighborhoods, from East Bayside to the Old Port, with recessions, wage shocks and uncertainty about how the market behaves. Compare zoning reform, public housing, tenant protections, or design your own policy.</p>
-        <div class="stat">
-          <div><b class="num">25%&nbsp;&rarr;&nbsp;10%</b><span>low-income share under current rules, median run</span></div>
-          <div><b class="num">20%</b><span>kept with all three policies combined</span></div>
-        </div>
-      </div>
-      <span class="go">Open the simulator</span>
+  <div class="masthead">
+    <a class="masthead-title" href="./">Portland Housing Lab
+      <span class="masthead-sub">Who gets to stay in Portland, and who pays for it.</span>
     </a>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="./" aria-current="page">Overview</a><a href="simulator/">Rent Simulator</a><a href="lvt/">Land Value Tax</a>
+  </nav>
+  <div class="crumbs">Home</div>
 
-    <a class="tool" href="lvt/">
-      <div>
-        <p class="kind">Tax roll analysis, FY26</p>
-        <h2>The line that doesn&rsquo;t move: land value tax findings</h2>
-      </div>
-      <div>
-        <p class="what">A revenue-neutral split-rate tax tested on every parcel. Softening the ratio never helps homeowners. What does help is fixing how condominium land is assessed, and deciding where the homestead exemption comes from.</p>
-        <div class="stat">
-          <div><b class="num">40.5%</b><span>of single-family homes pay less, at every ratio</span></div>
-          <div><b class="num">50.9%</b><span>pay less once condo land is assessed like other parcels</span></div>
+  <div class="content">
+    <div class="two-col"><div class="main">
+      <h1>Welcome</h1>
+      <p class="lede">Portland Housing Lab holds two open models of housing in Portland, Maine. One simulates rents and displacement under five housing policies. The other tests a land value tax on all 23,068 parcels of the city&rsquo;s FY26 tax roll. Everything runs in your web browser, and every equation and table is on the page.</p>
+
+      <div class="box">
+        <div class="box-hd">
+          <span>Low-income share of residents over the next 20 years</span>
+          <button class="btn" id="rerun" type="button">Run 120 new futures</button>
+        </div>
+        <div class="box-bd">
+          <p class="live-key"><span><i id="key-a"></i>Current rules</span><span><i id="key-b"></i>Zoning reform, public housing and tenant protections together</span></p>
+          <svg id="live-svg" viewBox="0 0 620 300" role="img" aria-describedby="live-cap"></svg>
+          <p class="live-cap" id="live-cap">Running the simulation&hellip;</p>
         </div>
       </div>
-      <span class="go">Read the findings</span>
-    </a>
-  </section>
+      <p class="small">Each thin line is one possible future, computed by the rent simulator when this page loaded. The thick line is the median.</p>
 
-  <section class="bridge">
-    <h2>How the two fit together</h2>
-    <div class="body">
+      <h2>Pick a model to get started</h2>
+      <table class="indexlist"><tbody>
+        <tr><td class="icon">&raquo;</td><td>
+          <a class="title" href="simulator/">Rent Simulator</a>
+          <div class="desc">Plays out thousands of possible futures for East Bayside, the West End, Munjoy Hill, Parkside and the Old Port, with recessions, wage shocks and uncertainty about how the market behaves. Compare zoning reform, public housing and tenant protections, or design your own policy.</div>
+        </td></tr>
+        <tr><td class="icon">&raquo;</td><td>
+          <a class="title" href="lvt/">Land Value Tax Findings</a>
+          <div class="desc">A revenue-neutral split-rate tax tested on every parcel. Softening the ratio never helps homeowners. Fixing how condominium land is assessed, and deciding where the homestead exemption comes from, does.</div>
+        </td></tr>
+      </tbody></table>
+
+      <h2>How the two fit together</h2>
       <p>The simulator asks what happens to renters when the city changes how much housing gets built. Its biggest unknowns are how fast builders respond to rising rents and how much zoning holds them back.</p>
-      <p>A land value tax is one of the few local tools aimed at that same supply problem: it raises the cost of holding vacant lots and surface parking and lowers the tax on buildings. The tax study asks the political question the simulator can&rsquo;t, which is who pays more when the tax shifts toward land.</p>
-      <p>The models don&rsquo;t share data. The simulator&rsquo;s starting rents and incomes are illustrative assumptions; the tax analysis uses the city&rsquo;s actual FY26 commitment book. Both run entirely in the browser, and every equation and table is on the page.</p>
+      <p>A land value tax is one of the few local tools aimed at that same supply problem. It raises the cost of holding vacant lots and surface parking and lowers the tax on buildings. The tax study asks the question the simulator can&rsquo;t: who pays more when the tax shifts toward land?</p>
+      <div class="notice"><strong>Please note:</strong> the two models don&rsquo;t share data. The simulator&rsquo;s starting rents and incomes are illustrative assumptions. The tax analysis uses the city&rsquo;s actual FY26 Real Estate Commitment Book. Neither is a forecast, and no land value tax proposal is before the City Council.</div>
     </div>
-    <div class="spacer"></div>
-  </section>
-</main>
 
-<footer class="labfoot">
-  <div class="labfoot-in">
-    <p>Source code for both models is on <a href="https://github.com/ohutchb-1776/Housingsim">GitHub</a>. The tax analysis uses the <a href="https://github.com/gregmiller00/LVTShift">LVTShift</a> toolkit.</p>
-    <p>Not a forecast and not official city information. No such tax proposal is before the City Council.</p>
+    <div class="side">
+      <div class="sidebox"><h3>Key findings</h3>
+        <table class="findings" style="width:100%;border-collapse:collapse"><tbody>
+          <tr><td class="n">10%</td><td>low-income share after 20 years under current rules, down from 25%</td></tr>
+          <tr><td colspan="2" style="height:6px"></td></tr>
+          <tr><td class="n">20%</td><td>kept when all three policies are combined</td></tr>
+          <tr><td colspan="2" style="height:6px"></td></tr>
+          <tr><td class="n">40.5%</td><td>of single-family homes pay less under a land value tax, at every ratio</td></tr>
+          <tr><td colspan="2" style="height:6px"></td></tr>
+          <tr><td class="n">50.9%</td><td>pay less once condo land is assessed like other parcels</td></tr>
+        </tbody></table>
+      </div>
+      <div class="sidebox"><h3>About the Creator</h3>
+        <p style="margin:0 0 6px">Omari Brent, senior at the Waynflete School. I also built <a href="https://ohutchb-1776.github.io/PortlandProblems/">Portland Problems</a>, a plain-language guide to city services.</p>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/omari-brent-836542364" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/ohutchb-1776/Housingsim" target="_blank" rel="noopener">Source code on GitHub</a></li>
+        </ul>
+      </div>
+      <div class="sidebox"><h3>Data &amp; Tools</h3><ul>
+        <li><a href="https://assessors.portlandmaine.gov" target="_blank" rel="noopener">FY26 Commitment Book</a></li>
+        <li><a href="https://github.com/gregmiller00/LVTShift" target="_blank" rel="noopener">LVTShift toolkit</a></li>
+        <li><a href="simulator/#method">Simulator equations</a></li>
+        <li><a href="simulator/#limits">Simulator limitations</a></li>
+      </ul></div>
+    </div></div>
   </div>
-</footer>
+
+  <div class="footer">
+    <p><strong>Not an official City of Portland website.</strong> Independent research. Always confirm tax and housing details with the city.</p>
+    <p>Official site: <a href="https://www.portlandmaine.gov/" target="_blank" rel="noopener">portlandmaine.gov</a> &middot; Civic guide: <a href="https://ohutchb-1776.github.io/PortlandProblems/">Portland Problems</a></p>
+    <p class="small">&copy; 2026 Portland Housing Lab &middot; Last updated December 14, 2026</p>
+  </div>
+</div>
 
 <script src="simulator/js/rng.js"></script>
 <script src="simulator/js/model.js"></script>
@@ -173,66 +114,46 @@
   const { DEFAULTS, POLICIES, runPolicy, column, summarize } = Model;
   const svg = document.getElementById("live-svg"), cap = document.getElementById("live-cap"), btn = document.getElementById("rerun");
   const NS = "http://www.w3.org/2000/svg";
-  const W = 640, H = 330, ML = 44, MR = 118, MT = 14, MB = 34, PW = W - ML - MR, PH = H - MT - MB;
-  const Y0 = 0, Y1 = 30;
-  const x = (t, T) => ML + (t / T) * PW, y = (v) => MT + PH - ((v - Y0) / (Y1 - Y0)) * PH;
-  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const W = 620, H = 300, ML = 40, MR = 46, MT = 10, MB = 28, PW = W - ML - MR, PH = H - MT - MB;
+  const COLORS = ["#b03a2e", "#1e4e8c"];
+  const x = (t, T) => ML + (t / T) * PW, y = (v) => MT + PH - (v / 30) * PH;
   const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
   const pick = ["sq", "comb"].map((id) => POLICIES.find((p) => p.id === id));
-  const colors = () => [css("--more"), css("--accent")];
+  document.getElementById("key-a").style.background = COLORS[0];
+  document.getElementById("key-b").style.background = COLORS[1];
   let seed = 42;
 
   function draw() {
-    btn.disabled = true;
     const cfg = structuredClone(DEFAULTS);
     cfg.sims = 120; cfg.seed = seed;
     const T = cfg.years, S = cfg.sims;
     const res = pick.map((p) => runPolicy(cfg, p));
-    const [cMore, cAcc] = colors(), muted = css("--muted"), rule = css("--rule-soft");
     svg.replaceChildren();
+    el("rect", { x: ML, y: MT, width: PW, height: PH, fill: "#fbfcfd", stroke: "#b7c0cc" });
+    for (let v = 10; v < 30; v += 10) el("line", { x1: ML, x2: ML + PW, y1: y(v), y2: y(v), stroke: "#d4dae2", "stroke-dasharray": "2 2" });
+    for (let v = 0; v <= 30; v += 10) el("text", { x: ML - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 10, fill: "#555" }, v + "%");
+    for (let t = 0; t <= T; t += 5) el("text", { x: x(t, T), y: H - 8, "text-anchor": "middle", "font-size": 10, fill: "#555" }, t === 0 ? "Today" : "Year " + t);
 
-    for (let v = 0; v <= 30; v += 10) {
-      el("line", { x1: ML, x2: ML + PW, y1: y(v), y2: y(v), stroke: rule });
-      el("text", { x: ML - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: muted }, v + "%");
-    }
-    for (let t = 0; t <= T; t += 5) el("text", { x: x(t, T), y: H - 10, "text-anchor": "middle", "font-size": 12, fill: muted }, t === 0 ? "Today" : "Year " + t);
-
-    const meds = [];
+    const ends = [];
     res.forEach((r, i) => {
-      const c = [cMore, cAcc][i];
-      const g = document.createElementNS(NS, "g"); svg.appendChild(g);
+      const c = COLORS[i];
       for (let s = 0; s < S; s++) {
         let d = "";
         for (let t = 0; t <= T; t++) d += (t ? "L" : "M") + x(t, T).toFixed(1) + "," + y(r.lowShare[t * S + s]).toFixed(1);
-        const p = document.createElementNS(NS, "path");
-        p.setAttribute("d", d); p.setAttribute("class", "path"); p.setAttribute("stroke", c); p.setAttribute("stroke-opacity", ".13"); p.setAttribute("pathLength", "1");
-        g.appendChild(p);
+        el("path", { d, fill: "none", stroke: c, "stroke-opacity": ".12", "stroke-width": 1 });
       }
       const med = [];
       for (let t = 0; t <= T; t++) med.push(summarize(column(r.lowShare, t, S)).median);
-      meds.push(med);
       let d = "";
       med.forEach((v, t) => (d += (t ? "L" : "M") + x(t, T).toFixed(1) + "," + y(v).toFixed(1)));
-      el("path", { d, class: "med", stroke: c, pathLength: 1 });
+      el("path", { d, fill: "none", stroke: c, "stroke-width": 2.5 });
+      el("text", { x: ML + PW + 6, y: y(med[T]) + 4, "font-size": 11, "font-weight": "bold", fill: c }, med[T].toFixed(0) + "%");
+      ends.push(med);
     });
-
-    const ends = meds.map((m) => m[T]);
-    let ly = ends.map(y);
-    if (Math.abs(ly[0] - ly[1]) < 34) { const mid = (ly[0] + ly[1]) / 2; ly = ly[0] > ly[1] ? [mid + 17, mid - 17] : [mid - 17, mid + 17]; }
-    res.forEach((r, i) => {
-      const c = [cMore, cAcc][i];
-      el("text", { x: ML + PW + 10, y: ly[i] - 2, "font-size": 15, "font-weight": 700, fill: c }, ends[i].toFixed(0) + "%");
-      el("text", { x: ML + PW + 10, y: ly[i] + 14, "font-size": 12, fill: muted }, i ? "All three policies" : "Current rules");
-    });
-
-    cap.innerHTML = `Starts at <b>${meds[0][0].toFixed(0)}%</b>. In the median run it falls to <b>${ends[0].toFixed(1)}%</b> under current rules and <b>${ends[1].toFixed(1)}%</b> with zoning reform, public housing and tenant protections together. Seed ${seed}; inputs are illustrative.`;
-    const fig = svg.closest(".live");
-    fig.classList.remove("draw"); void fig.offsetWidth; fig.classList.add("draw");
-    btn.disabled = false;
+    cap.innerHTML = `<strong>Result:</strong> the low-income share starts at ${ends[0][0].toFixed(0)}%. In the median run it falls to ${ends[0][T].toFixed(1)}% under current rules and to ${ends[1][T].toFixed(1)}% with all three policies. Random seed ${seed}. Inputs are illustrative.`;
   }
 
   btn.addEventListener("click", () => { seed = Math.floor(Math.random() * 1e6); draw(); });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
   draw();
 })();
 </script>

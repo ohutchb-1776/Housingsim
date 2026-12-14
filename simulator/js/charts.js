@@ -6,7 +6,7 @@
   const token = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const tk = () => ({ ink: token("--ink"), muted: token("--muted"), grid: token("--rule-soft"), line: token("--rule"),
     surface: token("--surface"), sunk: token("--sunk"), more: token("--more"), less: token("--less"), accent: token("--accent") });
-  const GROUP_COLORS = ["#b5472f", "#d08a2e", "#2f7fc1", "#5b4a9e"];
+  const GROUP_COLORS = ["#b03a2e", "#d9a13b", "#4a7cc7", "#1f3d66"];
   const CONFIG = { displayModeBar: false, responsive: true };
 
   function rgba(hex, a) {
@@ -18,11 +18,11 @@
     const ax = { gridcolor: tk().grid, zerolinecolor: tk().grid, linecolor: tk().grid, tickfont: { color: tk().muted, size: 11 }, titlefont: { color: tk().muted, size: 12 } };
     return Object.assign({
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-      font: { family: "Public Sans, system-ui, sans-serif", color: tk().ink, size: 12 },
+      font: { family: "Verdana, Geneva, Arial, sans-serif", color: tk().ink, size: 12 },
       margin: { l: 64, r: 20, t: 14, b: 46 },
       xaxis: { ...ax }, yaxis: { ...ax },
       legend: { orientation: "h", y: -0.18, font: { size: 12 } },
-      hoverlabel: { bgcolor: tk().surface, bordercolor: tk().line, font: { color: tk().ink, family: "Public Sans, system-ui, sans-serif" } },
+      hoverlabel: { bgcolor: tk().surface, bordercolor: tk().line, font: { color: tk().ink, family: "Verdana, Geneva, Arial, sans-serif" } },
     }, extra);
   }
   const axis = (title, more = {}) => ({ title: { text: title }, gridcolor: tk().grid, zerolinecolor: tk().grid, linecolor: tk().grid, tickfont: { color: tk().muted, size: 11 }, ...more });

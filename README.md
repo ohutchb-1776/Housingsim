@@ -35,7 +35,7 @@ Run #k uses the same random numbers under every policy (common random numbers), 
 
 ```
 index.html             overview page; its chart runs the simulator live
-assets/lab.css         shared fonts, colors, header and footer
+assets/lab.css         shared civic styles (masthead, tabs, sideboxes, footer), matching Portland Problems
 assets/mark.svg        site icon
 simulator/index.html   simulator layout and methodology text
 simulator/css/         simulator styling
@@ -48,7 +48,7 @@ python/                standalone Python version of the simulator
 .nojekyll              tells GitHub Pages to serve files as-is
 ```
 
-Both pages follow the system light or dark setting.
+The site is styled as a companion to [Portland Problems](https://ohutchb-1776.github.io/PortlandProblems/) and shares its look.
 
 ## Run it locally
 
@@ -57,4 +57,4 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-An internet connection is needed for the Plotly, KaTeX and Google Fonts CDNs.
+An internet connection is needed for the Plotly and KaTeX CDNs.
