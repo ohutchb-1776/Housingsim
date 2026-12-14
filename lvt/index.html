@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The line that doesn&rsquo;t move: land value tax findings — Portland Housing Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/lab.css">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<style>
+  :root{
+    --s0:.875rem; --s1:1rem; --s2:1.125rem; --s3:1.375rem;
+    --s4:1.875rem; --s5:2.75rem; --s6:3.5rem;
+    --col:66ch; --wide:min(96vw,1060px);
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);
+    font-size:var(--s2);line-height:1.62;margin:0;padding:0 0 6rem;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .col{width:var(--col);max-width:92vw;margin-inline:auto}
+  .wide{width:var(--wide);max-width:96vw;margin-inline:auto}
+  h1,h2,h3{text-wrap:balance;font-weight:500;line-height:1.14;margin:0}
+  h1{font-size:var(--s6);letter-spacing:-.025em;font-weight:400}
+  h2{font-size:var(--s4);letter-spacing:-.012em}
+  p{margin:0}
+  a{color:var(--accent);text-underline-offset:2px;text-decoration-thickness:1px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .mast .eyebrow{color:var(--muted)}
+  .shead .eyebrow{color:var(--accent)}
+  .eyebrow{font-family:var(--sans);font-size:var(--s1);font-weight:600;
+    color:var(--muted)}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  .mast{padding:4.5rem 0 0}
+  .mast .stack{display:flex;flex-direction:column;gap:1.4rem}
+  .standfirst{font-size:var(--s3);line-height:1.44;color:var(--muted);max-width:54ch}
+  .mast hr{border:0;border-top:1px solid var(--ink);margin:2.6rem 0 0}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));
+    gap:1px;background:var(--rule);border-block:1px solid var(--rule)}
+  .fact{background:var(--paper);padding:.95rem 1.1rem .9rem;display:flex;flex-direction:column;gap:.28rem}
+  .fact .k{font-family:var(--mono);font-size:var(--s0);
+    color:var(--muted)}
+  .fact .v{font-family:var(--mono);font-size:1.15rem;font-variant-numeric:tabular-nums}
+
+  section{margin-top:4.5rem}
+  .shead{display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.5rem}
+  .shead::before{content:"";display:block;width:2.25rem;border-top:2px solid var(--accent)}
+  .body-flow{display:flex;flex-direction:column;gap:1.15rem}
+
+  figure{margin:2.4rem 0 0;display:flex;flex-direction:column;gap:1rem}
+  .figtop{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-end;justify-content:space-between}
+  .readout{display:flex;align-items:baseline;gap:.6rem}
+  .readout .big{font-family:var(--mono);font-size:var(--s5);font-variant-numeric:tabular-nums;
+    line-height:1;letter-spacing:-.03em;color:var(--less);transition:color .4s}
+  .readout .lbl{font-size:var(--s1);color:var(--muted);max-width:24ch;line-height:1.3}
+  .toggle{display:inline-flex;border:1px solid var(--rule);background:var(--surface)}
+  .toggle button{font-family:var(--mono);font-size:var(--s0);
+    padding:.6rem .95rem;background:none;border:0;
+    color:var(--muted);cursor:pointer;transition:color .18s,background .18s}
+  .toggle button+button{border-left:1px solid var(--rule)}
+  .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .plot{position:relative;background:var(--surface);border:1px solid var(--rule)}
+  .plot svg{display:block;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:1.35rem;font-family:var(--mono);
+    font-size:var(--s0);color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:.45rem}
+  .legend i{width:14px;height:3px;flex:none}
+  .legend i.sq{width:11px;height:11px}
+  figcaption{font-size:var(--s1);color:var(--muted);max-width:76ch;line-height:1.5}
+  .tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
+    background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:var(--s0);
+    padding:.45rem .6rem;line-height:1.5;white-space:pre;transform:translate(-50%,-118%);z-index:5}
+
+  .scroll{overflow-x:auto;border-block:1px solid var(--rule)}
+  table{border-collapse:collapse;width:100%;font-family:var(--mono);
+    font-size:var(--s1);font-variant-numeric:tabular-nums}
+  caption{text-align:left;font-family:var(--mono);font-size:var(--s0);
+    color:var(--muted);padding:0 0 .7rem}
+  th,td{padding:.55rem .85rem;text-align:right;white-space:nowrap;border-top:1px solid var(--rule-soft)}
+  thead th{border-top:0;border-bottom:1px solid var(--rule);font-weight:600;color:var(--muted);
+    font-size:var(--s0);}
+  th:first-child,td:first-child{text-align:left;padding-left:0}
+  td:last-child,th:last-child{padding-right:0}
+  tr.mark td{background:var(--rule-soft)}
+  .up{color:var(--more)}.dn{color:var(--less)}.const{color:var(--accent)}
+
+  .callout{border-left:2px solid var(--accent);padding:.15rem 0 .15rem 1.35rem;
+    display:flex;flex-direction:column;gap:.7rem}
+  .eqn{font-family:var(--mono);font-size:1.0625rem;background:var(--surface);
+    border:1px solid var(--rule);padding:1.15rem 1.25rem;overflow-x:auto;
+    line-height:1.7;text-align:center}
+  .eqn b{color:var(--accent);font-weight:600}
+  .kicker{font-family:var(--mono);font-size:var(--s0);
+    color:var(--muted)}
+  ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.8rem}
+  li::marker{color:var(--accent)}
+  footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--rule);
+    font-size:var(--s1);color:var(--muted);display:flex;flex-direction:column;gap:.8rem}
+
+  @media (max-width:640px){
+    :root{--s6:2.4rem;--s5:2rem;--s4:1.55rem;--s3:1.2rem;--s2:1rem}
+    .mast{padding-top:3rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+  @media print{body{background:#fff;padding:0}.toggle{display:none}}
+</style>
+</head>
+<body>
+<header class="labbar">
+  <div class="labbar-in">
+    <a class="mark" href="../" aria-label="Portland Housing Lab home">
+      <img src="../assets/mark.svg" alt="" width="22" height="22"><span>Portland Housing Lab</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="../">Overview</a>
+      <a href="../simulator/">Rent simulator</a>
+      <a href="./" aria-current="page">Land value tax</a>
+    </nav>
+  </div>
+</header>
+
+<header class="mast col">
+  <div class="stack">
+    <div class="eyebrow">Independent analysis of the FY26 Portland, Maine tax roll</div>
+    <h1>The line that doesn&rsquo;t move</h1>
+    <p class="standfirst">Every proposal to soften a land value tax reaches for the same dial &mdash; lower the split ratio. In Portland that dial does nothing. The reason is arithmetic, and it points somewhere else entirely: at how the city assesses condominiums, and at a question Maine&rsquo;s homestead statute has never had to answer.</p>
+  </div>
+  <hr>
+</header>
+
+<div class="facts wide">
+  <div class="fact"><span class="k">Mill rate</span><span class="v">$11.98</span></div>
+  <div class="fact"><span class="k">Modeled parcels</span><span class="v">23,068</span></div>
+  <div class="fact"><span class="k">Levy held neutral</span><span class="v">$231.26M</span></div>
+  <div class="fact"><span class="k">Reform modeled</span><span class="v">4:1 split-rate</span></div>
+  <div class="fact"><span class="k">Break-even land share</span><span class="v">0.2716</span></div>
+</div>
+
+<main>
+
+<section class="col">
+  <div class="shead"><span class="eyebrow">The question</span>
+    <h2>Can a gentler ratio spare homeowners?</h2></div>
+  <div class="body-flow">
+    <p>A split-rate property tax charges land at a higher millage than buildings. Portland&rsquo;s modeled reform sets that at 4:1 &mdash; land taxed four times as heavily as the structure on it, with total revenue unchanged. Vacant lots and surface parking pay sharply more; dense buildings pay less.</p>
+    <p>The awkward result is that single-family homes land on the paying-more side, at a median of <span class="num">+3.5%</span>. The obvious fix is to dial the ratio back until they don&rsquo;t. So: <em>is there a ratio where vacant land and parking still take large increases but single-family homeowners come out neutral or better?</em></p>
+    <p><strong>No. And not because the right ratio hasn&rsquo;t been found &mdash; because no such ratio exists.</strong></p>
+  </div>
+</section>
+
+<section class="wide">
+  <div class="col shead"><span class="eyebrow">The finding</span>
+    <h2>A fixed distribution and a moving line</h2></div>
+  <div class="col body-flow">
+    <p>Below are all <span class="num">11,411</span> single-family parcels, arranged by what fraction of their taxable value is land. The vertical line is the citywide break-even: parcels to its left pay less under the reform, parcels to its right pay more. The ratio cannot move that line. The assessment can.</p>
+  </div>
+  <figure>
+    <div class="figtop">
+      <div class="readout"><span class="big num" id="ro-val">40.5%</span>
+        <span class="lbl" id="ro-lbl">of single-family parcels pay less</span></div>
+      <div class="toggle" role="group" aria-label="Assessment scenario">
+        <button id="btn-a" aria-pressed="true">As assessed</button>
+        <button id="btn-b" aria-pressed="false">Condo land corrected</button>
+      </div>
+    </div>
+    <div class="plot" id="p1"><svg id="fig1" viewBox="0 0 1000 400" role="img"
+      aria-label="Histogram of 11,411 single-family parcels by land share of taxable value. As assessed the citywide break-even sits at 0.2716 and 40.5 percent of parcels fall below it. With condominium land corrected the break-even moves right to 0.2951 and 50.9 percent fall below it. The distribution itself does not change."></svg>
+      <div class="tip" id="t1"></div></div>
+    <div class="legend">
+      <span><i class="sq" style="background:var(--less)"></i> Left of line &mdash; pays less</span>
+      <span><i class="sq" style="background:var(--more)"></i> Right of line &mdash; pays more</span>
+      <span><i style="background:var(--accent);width:3px;height:14px"></i> Citywide break-even</span>
+    </div>
+    <figcaption>The distribution never changes &mdash; the correction touches no single-family value. Only the threshold moves, from <span class="num">0.2716</span> to <span class="num">0.2951</span>. The median single-family parcel sits at <span class="num">0.2930</span>, between the two, which is exactly why it flips from paying more to paying less.</figcaption>
+  </figure>
+</section>
+
+<section class="wide">
+  <div class="col shead"><span class="eyebrow">Why the ratio is powerless</span>
+    <h2>Two curves soar. One line refuses to move.</h2></div>
+  <div class="col body-flow">
+    <p>Hold revenue constant and a parcel&rsquo;s new bill divided by its old one works out to:</p>
+    <div class="eqn">new / current = (1 + <b>s</b>(r&minus;1)) &divide; (1 + <b>S</b>(r&minus;1))</div>
+    <p>where <span class="num">s</span> is that parcel&rsquo;s land share, <span class="num">S</span> is the citywide break-even, and <span class="num">r</span> is the ratio. The bill goes up exactly when <span class="num">s &gt; S</span> &mdash; a comparison that never mentions <span class="num">r</span>.</p>
+    <div class="callout"><p>The ratio scales how far every bill moves. It cannot change which direction any bill moves.</p></div>
+    <p>Sweep the ratio from no reform at all up to a pure land tax and the effect is unmistakable. Vacant land and parking climb without limit. Single-family homes barely stir. And the share of homeowners who come out ahead &mdash; the lower panel &mdash; is a perfectly flat line.</p>
+  </div>
+  <figure>
+    <div class="plot" id="p2"><svg id="fig2" viewBox="0 0 1000 470" role="img"
+      aria-label="Two stacked panels sharing a horizontal axis of land share of the levy. The upper panel plots median tax change for vacant land, parking and single-family homes as the split ratio rises: vacant land and parking climb steeply past 200 percent while single-family stays near zero. The lower panel plots the share of single-family parcels paying less, which is a perfectly flat line at 40.49 percent as assessed, or 50.89 percent with condominium land corrected."></svg>
+      <div class="tip" id="t2"></div></div>
+    <div class="legend">
+      <span><i style="background:var(--more)"></i> Vacant land</span>
+      <span><i style="background:var(--more);height:0;border-top:3px dashed var(--more)"></i> Parking</span>
+      <span><i style="background:var(--less)"></i> Single family</span>
+    </div>
+    <figcaption>Read the lower panel first. Across a sixteen-fold change in the ratio &mdash; and on to a pure land tax &mdash; the proportion of single-family homes that benefit never budges by so much as a hundredth of a percent. That flat line is the finding.</figcaption>
+  </figure>
+
+  <div class="col scroll" style="margin-top:2.4rem">
+    <table>
+      <caption>Split ratio sweep &mdash; median change by category, as assessed</caption>
+      <thead><tr><th>Ratio</th><th>Levy split</th><th>Vacant</th><th>Parking</th><th>Single family</th><th>Pays less</th></tr></thead>
+      <tbody>
+        <tr><td>1.5:1</td><td>36/64</td><td class="up">+32.1%</td><td class="up">+28.2%</td><td class="up">+0.94%</td><td class="const">40.49%</td></tr>
+        <tr><td>2.68:1</td><td>50/50</td><td class="up">+84.0%</td><td class="up">+73.8%</td><td class="up">+2.46%</td><td class="const">40.49%</td></tr>
+        <tr class="mark"><td>4:1</td><td>60/40</td><td class="up">+120.4%</td><td class="up">+105.8%</td><td class="up">+3.53%</td><td class="const">40.49%</td></tr>
+        <tr><td>6.26:1</td><td>70/30</td><td class="up">+157.8%</td><td class="up">+138.6%</td><td class="up">+4.63%</td><td class="const">40.49%</td></tr>
+        <tr><td>10.73:1</td><td>80/20</td><td class="up">+194.6%</td><td class="up">+170.9%</td><td class="up">+5.71%</td><td class="const">40.49%</td></tr>
+        <tr><td>24.14:1</td><td>90/10</td><td class="up">+231.4%</td><td class="up">+203.2%</td><td class="up">+6.79%</td><td class="const">40.49%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col" style="margin-top:1rem;font-size:var(--s1);color:var(--muted)">Portland&rsquo;s single-family stock sits at a <span class="num">0.3086</span> land share against a <span class="num">0.2716</span> break-even. It is on the wrong side of the line at every setting. The only ratio that spares it is 1:1 &mdash; which is the tax Portland already has.</p>
+</section>
+
+<section class="wide">
+  <div class="col shead"><span class="eyebrow">What does work</span>
+    <h2>Portland assesses every condominium at exactly 20% land</h2></div>
+  <div class="col body-flow">
+    <p>Not approximately. In the city&rsquo;s own Downtown District commitment book, <span class="num">99.7%</span> of condominiums carry a land share of exactly <span class="num">0.20</span>, while non-condo parcels spread from <span class="num">0.12</span> to <span class="num">0.95</span>. It is a filing convention, not a valuation.</p>
+    <p>Condominiums are <span class="num">19%</span> of the city. Holding a fifth of the tax base at an artificially low land share drags the citywide break-even down with it. Every property class is measured against that line &mdash; so every class is being judged against a number the condominium convention bent.</p>
+  </div>
+  <figure>
+    <div class="plot" id="p3"><svg id="fig3" viewBox="0 0 1000 500" role="img"
+      aria-label="Every property category plotted by its land share of taxable value against the citywide break-even line. Categories to the right of the line pay more under the reform, categories to the left pay less. Correcting condominium land assessment moves condominiums from well left of the line to the right of it, and moves the break-even line itself rightward past single-family homes."></svg>
+      <div class="tip" id="t3"></div></div>
+    <div class="legend">
+      <span><i class="sq" style="background:var(--less)"></i> Pays less</span>
+      <span><i class="sq" style="background:var(--more)"></i> Pays more</span>
+      <span><i style="background:var(--accent);width:3px;height:14px"></i> Citywide break-even</span>
+    </div>
+    <figcaption>Each bar runs from the break-even line to the category&rsquo;s own land share, so its length is the distance that decides the outcome. Toggle the correction and watch two things at once: condominiums vault across the line, and the line itself slides right past single-family homes. Category order is held fixed so the movement is visible.</figcaption>
+  </figure>
+  <div class="col scroll" style="margin-top:2.4rem">
+    <table>
+      <caption>Same sweep, with condominium land share imputed from comparable parcels</caption>
+      <thead><tr><th>Ratio</th><th>Vacant</th><th>Parking</th><th>Single family</th><th>Pays less</th><th>Condominium</th></tr></thead>
+      <tbody>
+        <tr><td>2.68:1</td><td class="up">+79.2%</td><td class="up">+69.2%</td><td class="dn">&minus;0.24%</td><td class="const">50.89%</td><td class="up">+6.6%</td></tr>
+        <tr class="mark"><td>4:1</td><td class="up">+112.2%</td><td class="up">+98.1%</td><td class="dn">&minus;0.34%</td><td class="const">50.89%</td><td class="up">+9.4%</td></tr>
+        <tr><td>6.26:1</td><td class="up">+145.3%</td><td class="up">+127.0%</td><td class="dn">&minus;0.44%</td><td class="const">50.89%</td><td class="up">+12.2%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="col body-flow" style="margin-top:1.6rem">
+    <p>Vacant land still takes <span class="num">+112%</span> at 4:1. Parking still takes <span class="num">+98%</span>. The median single-family parcel is now slightly better off, and a majority of them pay less.</p>
+    <div class="callout"><p><strong>The proposal is not a rate. It is a sequence:</strong> require the assessor to derive condominium land values the way it does for every other class, and only then adopt a split rate. Fix the measurement first and the ratio becomes what it should be &mdash; a dial for magnitude, not a lever over who wins.</p></div>
+  </div>
+</section>
+
+<section class="col">
+  <div class="shead"><span class="eyebrow">A gap in the statute</span>
+    <h2>Maine never had to decide where the homestead exemption comes from</h2></div>
+  <div class="body-flow">
+    <p>Maine exempts <span class="num">$25,000</span> of a permanent resident&rsquo;s homestead &mdash; <span class="num">$10,000</span> under 36 M.R.S. &sect;683(1) plus <span class="num">$15,000</span> under &sect;683(1&#8209;B) for tax years beginning on or after April 1, 2020 &mdash; multiplied by the municipality&rsquo;s certified assessment ratio. Portland assesses at 100%, so the full amount lands. It stacks with the <span class="num">$6,000</span> veterans exemption under &sect;653, which is why <span class="num">542</span> parcels carry exactly <span class="num">$31,000</span>.</p>
+    <p>The model applies all of it: <span class="num">8,915</span> parcels claiming <span class="num">$225.8M</span>, covering <span class="num">58.1%</span> of single-family homes. Exemptions are preserved exactly as they stand; only the rate structure changes.</p>
+    <p>But the statute exempts <em>&ldquo;the just value of&hellip;the homestead&rdquo;</em> &mdash; the property as a whole. It never says whether that <span class="num">$25,000</span> comes off the land or off the building, because under a single mill rate the question has no consequences. Both components are taxed identically, so the answer cannot change anyone&rsquo;s bill.</p>
+    <div class="callout"><p>Under a split rate it changes everything. The exemption has to come off <em>something</em>, and which component it reduces determines that parcel&rsquo;s land share &mdash; the sole thing that decides whether its bill goes up or down.</p></div>
+    <p>Worse, the convention this model inherited is the one that hurts homeowners most. Taking the exemption off the building first makes a homesteaded house look <em>more</em> land-heavy: the median homesteaded parcel&rsquo;s land share rises from <span class="num">0.2781</span> to <span class="num">0.2927</span>, pushing it further onto the paying-more side. The relief meant to protect homeowners ends up counting against them.</p>
+  </div>
+  <div class="scroll" style="margin-top:2rem">
+    <table>
+      <caption>Same model, same revenue &mdash; only where the exemption is subtracted from</caption>
+      <thead><tr><th>Exemption comes off</th><th>Break-even</th><th>Single family</th><th>Pays less</th><th>Vacant land</th></tr></thead>
+      <tbody>
+        <tr class="mark"><td>Building first <em>(as modeled)</em></td><td>0.2716</td><td class="up">+3.53%</td><td>40.49%</td><td class="up">+120.4%</td></tr>
+        <tr><td>Proportionally</td><td>0.2682</td><td class="up">+2.62%</td><td>42.97%</td><td class="up">+121.6%</td></tr>
+        <tr><td>Land first</td><td>0.2598</td><td class="up">+0.54%</td><td>48.76%</td><td class="up">+124.8%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="body-flow" style="margin-top:1.6rem">
+    <p>None of these has statutory backing, because the statute is silent. All three reconcile exactly to the city&rsquo;s own net assessed values. The headline <span class="num">+3.5%</span> quoted throughout this page is therefore an <strong>upper bound</strong> on the single-family penalty, not a point estimate.</p>
+    <p>The structural finding survives all three: single-family land share stays above the break-even in every case, so no ratio rescues it under any convention. But the two corrections compound, and together they are decisive:</p>
+  </div>
+  <div class="scroll" style="margin-top:1.6rem">
+    <table>
+      <caption>Both corrections applied, at 4:1</caption>
+      <thead><tr><th>Exemption</th><th>Condo land</th><th>Single family</th><th>Pays less</th><th>Vacant</th><th>Parking</th></tr></thead>
+      <tbody>
+        <tr><td>Building first</td><td>As assessed</td><td class="up">+3.53%</td><td>40.49%</td><td class="up">+120.4%</td><td class="up">+105.8%</td></tr>
+        <tr><td>Building first</td><td>Corrected</td><td class="dn">&minus;0.34%</td><td>50.89%</td><td class="up">+112.2%</td><td class="up">+98.1%</td></tr>
+        <tr><td>Land first</td><td>As assessed</td><td class="up">+0.54%</td><td>48.76%</td><td class="up">+124.8%</td><td class="up">+109.9%</td></tr>
+        <tr class="mark"><td>Land first</td><td>Corrected</td><td class="dn">&minus;3.36%</td><td>58.02%</td><td class="up">+116.1%</td><td class="up">+101.7%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="body-flow" style="margin-top:1.6rem">
+    <p>Fix the condominium assessment and direct the homestead exemption at land, and the median single-family bill falls <span class="num">3.4%</span> with <span class="num">58%</span> of homes paying less &mdash; while vacant land still takes <span class="num">+116%</span> and parking <span class="num">+102%</span>. That is the outcome the ratio was never able to produce.</p>
+    <p>It also means a Maine split-rate bill has drafting work that has never been necessary before. <strong>The legislature would have to say where the homestead exemption comes from.</strong> Every existing word of &sect;683 was written for a world with one rate, where the question could safely go unanswered.</p>
+  </div>
+</section>
+
+<section class="col">
+  <div class="shead"><span class="eyebrow">Where this is weakest</span>
+    <h2>Three things that cut against the finding</h2></div>
+  <ul>
+    <li><strong>The class still pays more, even after the condo fix.</strong> Single-family homes in aggregate rise <span class="num">+2.15%</span> at 4:1, pulled up by high-land-share outliers &mdash; waterfront and oversized lots. &ldquo;The median homeowner is fine&rdquo; and &ldquo;homeowners as a group are fine&rdquo; are different claims, and only the first one holds.</li>
+    <li><strong>The correction has a bill attached.</strong> Condominiums move from <span class="num">&minus;11.8%</span> to <span class="num">+9.4%</span>. That is a real increase on real bills, landing on the class that has been under-assessed on land. It is the politically hard part, and no amount of rate-tuning disposes of it either.</li>
+    <li><strong>Directing the exemption at land is a policy choice, not a finding.</strong> The land-first row above is defensible precisely because the statute is silent &mdash; but so is building-first. Anyone quoting the <span class="num">&minus;3.36%</span> figure is quoting an assumption about legislation that does not exist yet.</li>
+  </ul>
+</section>
+
+<section class="wide">
+  <div class="col shead"><span class="eyebrow">Sanity check</span>
+    <h2>The biggest movers are what you&rsquo;d hope</h2></div>
+  <div class="col body-flow">
+    <p>A model like this is only as sound as the land assessments under it. If the largest increases had landed on something inexplicable, that would be the story. Instead, the single biggest dollar increase in Portland is a surface parking lot on the peninsula carrying an <span class="num">$10.8M</span> land value against a <span class="num">$167,700</span> building.</p>
+  </div>
+  <div class="scroll" style="margin-top:2rem">
+    <table>
+      <caption>Largest dollar increases at 4:1 &mdash; commercial owners, FY26 public tax roll</caption>
+      <thead><tr><th>Location</th><th>Category</th><th>Land</th><th>Building</th><th>Current</th><th>Modeled</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td>119 Pearl St</td><td>Parking</td><td>$10,800,000</td><td>$167,700</td><td>$131,393</td><td>$286,276</td><td class="up">+117.9%</td></tr>
+        <tr><td>1372 Congress St</td><td>Retail</td><td>$8,724,500</td><td>$4,236,900</td><td>$155,278</td><td>$258,335</td><td class="up">+66.4%</td></tr>
+        <tr><td>4 Fore St</td><td>Vacant land</td><td>$6,931,200</td><td>$0</td><td>$83,036</td><td>$183,015</td><td class="up">+120.4%</td></tr>
+        <tr><td>486 Fore St</td><td>Parking</td><td>$6,000,000</td><td>$167,100</td><td>$73,882</td><td>$159,530</td><td class="up">+115.9%</td></tr>
+        <tr><td>1110 Brighton Ave</td><td>Retail</td><td>$7,866,800</td><td>$7,183,500</td><td>$180,303</td><td>$255,139</td><td class="up">+41.5%</td></tr>
+        <tr><td>481 Fore St</td><td>Parking</td><td>$4,740,000</td><td>$251,500</td><td>$59,798</td><td>$126,818</td><td class="up">+112.1%</td></tr>
+        <tr><td>365 Congress St</td><td>Parking</td><td>$4,793,400</td><td>$532,600</td><td>$63,805</td><td>$130,083</td><td class="up">+103.9%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="col" style="margin-top:1rem;font-size:var(--s1);color:var(--muted)">Of the hundred largest dollar increases, 25 are vacant land and 18 are parking. Most of the remainder are strip retail with large parking aprons. Nothing unexpected surfaced &mdash; which is the best available evidence that the land assessments are sound.</p>
+</section>
+
+<section class="col">
+  <div class="shead"><span class="eyebrow">Provenance</span><h2>How this was built</h2></div>
+  <div class="body-flow">
+    <p><span class="kicker">Values</span><br>City of Portland FY26 Real Estate Commitment Book, 24,763 parcels. The city GIS layer of current land and building values was rejected: despite its column names it holds a pre-2021 revaluation snapshot at <span class="num">$7.9B</span> against the FY26 taxable base of <span class="num">$19.7B</span>, and would have quietly corrupted the land/building split the entire model rests on. It was used for parcel geometry only.</p>
+    <p><span class="kicker">Reconciliation</span><br>Modeled taxable base <span class="num">$19.773B</span> against the city&rsquo;s reported <span class="num">$19.7B</span>, a <span class="num">+0.37%</span> difference. The geometry-matched subset used for the model is <span class="num">$231.26M</span>, <span class="num">&minus;2.37%</span> below the full roll &mdash; almost entirely utility accounts with no parcel polygon, whose assessed value is distribution plant rather than urban land.</p>
+    <p><span class="kicker">Levy scope</span><br>Maine municipalities bill one combined rate funding municipal, school and county. There is no separate city-only line to isolate, so the full rate is modeled. Existing exemptions &mdash; homestead, veterans, blind, institutional &mdash; are all preserved; only the rate structure changes.</p>
+    <p><span class="kicker">Exemption handling</span><br>Dollar exemptions are subtracted from improvement value first, with any remainder falling to land; parcels whose net assessment reaches zero are held out of the model entirely. This reconciles to the city&rsquo;s own net assessed value for every parcel, with zero mismatches. As set out above, the subtraction order is a modeling convention with no basis in statute, and it is the convention least favorable to homeowners.</p>
+  </div>
+  <footer>
+    <p>Independent analysis using the LVTShift toolkit from the Center for Land Economics. Not affiliated with, endorsed by, or published by the City of Portland. Owner names and assessed values shown are from the public FY26 tax roll and are limited to commercial entities.</p>
+    <p>This models a hypothetical reform. It is not a forecast, and no such proposal is before the City Council.</p>
+  </footer>
+</section>
+
+</main>
+
+<script>
+(function(){
+const DATA =
+{"assessed":{"S":0.27161,"medLS":0.29298,"n":11411,"hist":[0,0,0,2,5,10,7,21,16,35,61,110,159,221,270,430,502,551,591,591,586,653,639,579,588,522,431,425,357,376,306,295,253,217,206,189,124,119,104,97,73,68,62,64,54,58,48,53,43,37,27,20,30,18,25,9,14,9,11,7,8,3,3,2,3,2,1,0,3,0,1,1,0,3,1,0,0,0,0,2],"cats":[{"name":"Vacant Land","n":1200,"ls":0.9848213873898806},{"name":"Other","n":161,"ls":0.7817346666012034},{"name":"Transportation - Parking","n":80,"ls":0.7313333660326999},{"name":"Other Residential","n":612,"ls":0.5125879505476748},{"name":"Single Family Residential","n":11411,"ls":0.3086389255354665},{"name":"Retail / General Commercial","n":520,"ls":0.30669861558658223},{"name":"Small Multi-Family (2-4 units)","n":2919,"ls":0.2964711165474601},{"name":"Utility / Transportation","n":41,"ls":0.22626721692616406},{"name":"Large Multi-Family (5+ units)","n":568,"ls":0.2150321957350584},{"name":"Mixed Use","n":284,"ls":0.21472986726501553},{"name":"Industrial","n":175,"ls":0.20606061586704702},{"name":"Condominium","n":4430,"ls":0.20292341820319923},{"name":"Other Commercial","n":66,"ls":0.1952074651341605},{"name":"Office / Commercial Condo","n":566,"ls":0.183592789669686},{"name":"Hotel","n":35,"ls":0.09066953188707283}],"curve":[{"r":1.0,"share":27.161,"vac":0.0,"park":0.0,"sfr":0.0,"less":0.0},{"r":1.2,"share":30.914,"vac":13.82,"park":12.14,"sfr":0.41,"less":40.49},{"r":1.4,"share":34.299,"vac":26.28,"park":23.08,"sfr":0.77,"less":40.49},{"r":1.6,"share":37.368,"vac":37.58,"park":33.01,"sfr":1.1,"less":40.49},{"r":1.8,"share":40.163,"vac":47.87,"park":42.05,"sfr":1.4,"less":40.49},{"r":2.0,"share":42.719,"vac":57.28,"park":50.31,"sfr":1.68,"less":40.49},{"r":2.2,"share":45.066,"vac":65.92,"park":57.9,"sfr":1.93,"less":40.49},{"r":2.4,"share":47.228,"vac":73.88,"park":64.89,"sfr":2.17,"less":40.49},{"r":2.6,"share":49.226,"vac":81.24,"park":71.35,"sfr":2.38,"less":40.49},{"r":2.8,"share":51.079,"vac":88.06,"park":77.34,"sfr":2.58,"less":40.49},{"r":3.0,"share":52.801,"vac":94.4,"park":82.91,"sfr":2.77,"less":40.49},{"r":3.2,"share":54.406,"vac":100.31,"park":88.1,"sfr":2.94,"less":40.49},{"r":3.4,"share":55.905,"vac":105.83,"park":92.95,"sfr":3.1,"less":40.49},{"r":3.6,"share":57.309,"vac":111.0,"park":97.49,"sfr":3.26,"less":40.49},{"r":3.8,"share":58.626,"vac":115.85,"park":101.75,"sfr":3.4,"less":40.49},{"r":4.0,"share":59.865,"vac":120.41,"park":105.76,"sfr":3.53,"less":40.49},{"r":4.4,"share":62.132,"vac":128.75,"park":113.09,"sfr":3.78,"less":40.49},{"r":5.091,"share":65.498,"vac":141.14,"park":123.97,"sfr":4.14,"less":40.49},{"r":5.782,"share":68.314,"vac":151.51,"park":133.08,"sfr":4.44,"less":40.49},{"r":6.473,"share":70.706,"vac":160.32,"park":140.81,"sfr":4.7,"less":40.49},{"r":7.164,"share":72.762,"vac":167.89,"park":147.46,"sfr":4.92,"less":40.49},{"r":7.855,"share":74.548,"vac":174.46,"park":153.24,"sfr":5.12,"less":40.49},{"r":8.545,"share":76.114,"vac":180.23,"park":158.3,"sfr":5.29,"less":40.49},{"r":9.236,"share":77.499,"vac":185.33,"park":162.78,"sfr":5.44,"less":40.49},{"r":9.927,"share":78.732,"vac":189.87,"park":166.77,"sfr":5.57,"less":40.49},{"r":10.618,"share":79.837,"vac":193.94,"park":170.34,"sfr":5.69,"less":40.49},{"r":11.309,"share":80.832,"vac":197.6,"park":173.56,"sfr":5.8,"less":40.49},{"r":12.0,"share":81.734,"vac":200.92,"park":176.48,"sfr":5.89,"less":40.49},{"r":13.0,"share":82.899,"vac":205.21,"park":180.24,"sfr":6.02,"less":40.49},{"r":15.6,"share":85.331,"vac":214.16,"park":188.11,"sfr":6.28,"less":40.49},{"r":18.2,"share":87.158,"vac":220.89,"park":194.01,"sfr":6.48,"less":40.49},{"r":20.8,"share":88.58,"vac":226.12,"park":198.61,"sfr":6.63,"less":40.49},{"r":23.4,"share":89.718,"vac":230.32,"park":202.29,"sfr":6.76,"less":40.49},{"r":26.0,"share":90.65,"vac":233.75,"park":205.31,"sfr":6.86,"less":40.49}]},"corrected":{"S":0.29511,"medLS":0.29298,"n":11411,"hist":[0,0,0,2,5,10,7,21,16,35,61,110,159,221,270,430,502,551,591,591,586,653,639,579,588,522,431,425,357,376,306,295,253,217,206,189,124,119,104,97,73,68,62,64,54,58,48,53,43,37,27,20,30,18,25,9,14,9,11,7,8,3,3,2,3,2,1,0,3,0,1,1,0,3,1,0,0,0,0,2],"cats":[{"name":"Vacant Land","n":1200,"ls":0.969822686284202},{"name":"Other","n":161,"ls":0.7817346666012034},{"name":"Transportation - Parking","n":80,"ls":0.7313333660326999},{"name":"Other Residential","n":612,"ls":0.5125879505476748},{"name":"Condominium","n":4430,"ls":0.35829491314666045},{"name":"Single Family Residential","n":11411,"ls":0.3086389255354665},{"name":"Retail / General Commercial","n":520,"ls":0.30669861558658223},{"name":"Small Multi-Family (2-4 units)","n":2919,"ls":0.2964711165474601},{"name":"Office / Commercial Condo","n":566,"ls":0.23001505106655143},{"name":"Utility / Transportation","n":41,"ls":0.22626721692616406},{"name":"Large Multi-Family (5+ units)","n":568,"ls":0.2150321957350584},{"name":"Mixed Use","n":284,"ls":0.21472986726501553},{"name":"Industrial","n":175,"ls":0.20606061586704702},{"name":"Other Commercial","n":66,"ls":0.1952074651341605},{"name":"Hotel","n":35,"ls":0.09066953188707283}],"curve":[{"r":1.0,"share":29.511,"vac":0.0,"park":0.0,"sfr":0.0,"less":0.0},{"r":1.2,"share":33.439,"vac":13.31,"park":11.64,"sfr":-0.04,"less":50.89},{"r":1.4,"share":36.953,"vac":25.22,"park":22.05,"sfr":-0.08,"less":50.89},{"r":1.6,"share":40.114,"vac":35.93,"park":31.41,"sfr":-0.11,"less":50.89},{"r":1.8,"share":42.974,"vac":45.62,"park":39.89,"sfr":-0.14,"less":50.89},{"r":2.0,"share":45.573,"vac":54.43,"park":47.58,"sfr":-0.16,"less":50.89},{"r":2.2,"share":47.945,"vac":62.47,"park":54.61,"sfr":-0.19,"less":50.89},{"r":2.4,"share":50.119,"vac":69.83,"park":61.05,"sfr":-0.21,"less":50.89},{"r":2.6,"share":52.119,"vac":76.61,"park":66.98,"sfr":-0.23,"less":50.89},{"r":2.8,"share":53.965,"vac":82.86,"park":72.45,"sfr":-0.25,"less":50.89},{"r":3.0,"share":55.673,"vac":88.65,"park":77.51,"sfr":-0.27,"less":50.89},{"r":3.2,"share":57.259,"vac":94.03,"park":82.21,"sfr":-0.28,"less":50.89},{"r":3.4,"share":58.736,"vac":99.03,"park":86.58,"sfr":-0.3,"less":50.89},{"r":3.6,"share":60.114,"vac":103.7,"park":90.66,"sfr":-0.31,"less":50.89},{"r":3.8,"share":61.403,"vac":108.07,"park":94.48,"sfr":-0.33,"less":50.89},{"r":4.0,"share":62.612,"vac":112.17,"park":98.06,"sfr":-0.34,"less":50.89},{"r":4.4,"share":64.815,"vac":119.63,"park":104.59,"sfr":-0.36,"less":50.89},{"r":5.091,"share":68.065,"vac":130.64,"park":114.22,"sfr":-0.39,"less":50.89},{"r":5.782,"share":70.765,"vac":139.8,"park":122.22,"sfr":-0.42,"less":50.89},{"r":6.473,"share":73.045,"vac":147.52,"park":128.97,"sfr":-0.45,"less":50.89},{"r":7.164,"share":74.994,"vac":154.13,"park":134.75,"sfr":-0.47,"less":50.89},{"r":7.855,"share":76.681,"vac":159.84,"park":139.74,"sfr":-0.48,"less":50.89},{"r":8.545,"share":78.155,"vac":164.83,"park":144.11,"sfr":-0.5,"less":50.89},{"r":9.236,"share":79.453,"vac":169.23,"park":147.96,"sfr":-0.51,"less":50.89},{"r":9.927,"share":80.606,"vac":173.14,"park":151.37,"sfr":-0.52,"less":50.89},{"r":10.618,"share":81.636,"vac":176.63,"park":154.42,"sfr":-0.53,"less":50.89},{"r":11.309,"share":82.562,"vac":179.77,"park":157.17,"sfr":-0.54,"less":50.89},{"r":12.0,"share":83.399,"vac":182.61,"park":159.65,"sfr":-0.55,"less":50.89},{"r":13.0,"share":84.478,"vac":186.26,"park":162.84,"sfr":-0.56,"less":50.89},{"r":15.6,"share":86.722,"vac":193.86,"park":169.49,"sfr":-0.59,"less":50.89},{"r":18.2,"share":88.398,"vac":199.55,"park":174.46,"sfr":-0.6,"less":50.89},{"r":20.8,"share":89.699,"vac":203.95,"park":178.31,"sfr":-0.62,"less":50.89},{"r":23.4,"share":90.738,"vac":207.47,"park":181.39,"sfr":-0.63,"less":50.89},{"r":26.0,"share":91.586,"vac":210.35,"park":183.9,"sfr":-0.64,"less":50.89}]}};
+const NS='http://www.w3.org/2000/svg';
+const E=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const fmt=n=>n.toLocaleString('en-US');
+const pct=v=>(v>=0?'+':'')+v.toFixed(1)+'%';
+let scen='assessed';
+
+function tipOn(tip,host,ev,text){
+  const r=host.getBoundingClientRect();
+  tip.style.left=(ev.clientX-r.left)+'px';
+  tip.style.top=(ev.clientY-r.top)+'px';
+  tip.style.opacity=1;tip.textContent=text;
+}
+
+const F1=(()=>{
+  const svg=document.getElementById('fig1'),host=document.getElementById('p1'),tip=document.getElementById('t1');
+  const ML=58,MR=26,MT=34,MB=54,W=1000,H=400,PW=W-ML-MR,PH=H-MT-MB,NB=80;
+  const x=v=>ML+v*PW;
+  const hist=DATA.assessed.hist,maxV=Math.max(...hist),bw=PW/NB;
+  const y=c=>MT+PH-c/maxV*PH;
+  const bars=[];let thr,thrLab;
+  function build(){
+    for(let g=0;g<=4;g++){
+      const gv=maxV*g/4;
+      svg.appendChild(E('line',{x1:ML,x2:ML+PW,y1:y(gv),y2:y(gv),stroke:'var(--rule)','stroke-width':1,opacity:g?0.5:1}));
+      const t=E('text',{x:ML-10,y:y(gv)+4,'text-anchor':'end',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      t.textContent=Math.round(gv);svg.appendChild(t);
+    }
+    for(let i=0;i<NB;i++){
+      if(!hist[i])continue;
+      const lo=i/NB,r=E('rect',{x:x(lo)+0.5,y:y(hist[i]),width:Math.max(1,bw-1),height:MT+PH-y(hist[i]),rx:1});
+      r.style.transition='fill .45s ease';r.dataset.lo=lo;r.dataset.n=hist[i];
+      svg.appendChild(r);bars.push(r);
+    }
+    for(let t=0;t<=1.0001;t+=0.1){
+      svg.appendChild(E('line',{x1:x(t),x2:x(t),y1:MT+PH,y2:MT+PH+5,stroke:'var(--rule)','stroke-width':1}));
+      const l=E('text',{x:x(t),y:MT+PH+21,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      l.textContent=t.toFixed(1);svg.appendChild(l);
+    }
+    const ax=E('text',{x:ML+PW/2,y:H-8,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    ax.textContent='Land share of taxable value';svg.appendChild(ax);
+    const ay=E('text',{x:ML,y:MT-12,'text-anchor':'start',fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    ay.textContent='Parcels';svg.appendChild(ay);
+    const mx=x(DATA.assessed.medLS);
+    svg.appendChild(E('line',{x1:mx,x2:mx,y1:MT+14,y2:MT+PH,stroke:'var(--ink)','stroke-width':1,'stroke-dasharray':'2 4',opacity:.45}));
+    const ml=E('text',{x:mx,y:MT+8,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':10.5});
+    ml.textContent='median 0.2930';svg.appendChild(ml);
+    thr=E('line',{y1:MT-14,y2:MT+PH+5,stroke:'var(--accent)','stroke-width':2.5});
+    thrLab=E('text',{y:MT-20,'text-anchor':'middle',fill:'var(--accent)','font-family':'var(--mono)','font-size':12,'font-weight':600});
+    thr.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
+    thrLab.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
+    svg.appendChild(thr);svg.appendChild(thrLab);
+    svg.addEventListener('mousemove',ev=>{
+      const t=ev.target;
+      if(t.tagName!=='rect'||!t.dataset.n){tip.style.opacity=0;return;}
+      const lo=+t.dataset.lo,n=+t.dataset.n;
+      tipOn(tip,host,ev,'land share '+lo.toFixed(3)+'–'+(lo+1/NB).toFixed(3)+'\n'+fmt(n)+' parcels  ·  '+(n/DATA.assessed.n*100).toFixed(1)+'%\n'+(lo+0.5/NB<DATA[scen].S?'pays less':'pays more'));
+    });
+    svg.addEventListener('mouseleave',()=>tip.style.opacity=0);
+  }
+  function update(){
+    const S=DATA[scen].S;
+    bars.forEach(r=>{const mid=+r.dataset.lo+0.5/NB;r.setAttribute('fill',mid<S?'var(--less)':'var(--more)');});
+    thr.setAttribute('x1',x(S));thr.setAttribute('x2',x(S));
+    thrLab.setAttribute('x',x(S));thrLab.textContent=S.toFixed(4);
+  }
+  return{build,update};
+})();
+
+const F2=(()=>{
+  const svg=document.getElementById('fig2'),host=document.getElementById('p2'),tip=document.getElementById('t2');
+  const ML=64,MR=108,W=1000,PW=W-ML-MR;
+  const TY=30,TH=262,BY=350,BH=74;
+  const X0=27,X1=92,Y0=-25,Y1=245,L0=34,L1=62;
+  const x=s=>ML+(s-X0)/(X1-X0)*PW;
+  const yt=v=>TY+TH-(v-Y0)/(Y1-Y0)*TH;
+  const yb=v=>BY+BH-(v-L0)/(L1-L0)*BH;
+  const S={vac:{c:'var(--more)',d:null,n:'Vacant land'},park:{c:'var(--more)',d:'5 4',n:'Parking'},sfr:{c:'var(--less)',d:null,n:'Single family'}};
+  const paths={},labels={};let lessPath,lessLab,cross;
+  function line(pts,acc,yf){return pts.map((p,i)=>(i?'L':'M')+x(p.share).toFixed(1)+' '+yf(p[acc]).toFixed(1)).join(' ');}
+  function build(){
+    [-0,50,100,150,200].forEach(v=>{
+      svg.appendChild(E('line',{x1:ML,x2:ML+PW,y1:yt(v),y2:yt(v),stroke:'var(--rule)','stroke-width':v===0?1.5:1,opacity:v===0?1:.5}));
+      const t=E('text',{x:ML-10,y:yt(v)+4,'text-anchor':'end',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      t.textContent=(v>0?'+':'')+v+'%';svg.appendChild(t);
+    });
+    [40,50,60].forEach(v=>{
+      svg.appendChild(E('line',{x1:ML,x2:ML+PW,y1:yb(v),y2:yb(v),stroke:'var(--rule)','stroke-width':1,opacity:.5}));
+      const t=E('text',{x:ML-10,y:yb(v)+4,'text-anchor':'end',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      t.textContent=v+'%';svg.appendChild(t);
+    });
+    for(let s=30;s<=90;s+=10){
+      svg.appendChild(E('line',{x1:x(s),x2:x(s),y1:BY+BH,y2:BY+BH+5,stroke:'var(--rule)','stroke-width':1}));
+      const l=E('text',{x:x(s),y:BY+BH+21,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      l.textContent=s+'%';svg.appendChild(l);
+    }
+    const ax=E('text',{x:ML+PW/2,y:BY+BH+42,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    ax.textContent='Share of the levy raised from land';svg.appendChild(ax);
+    const h1=E('text',{x:ML,y:TY-12,fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    h1.textContent='Median change in tax bill';svg.appendChild(h1);
+    const h2=E('text',{x:ML,y:BY-12,fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    h2.textContent='Share of single-family parcels paying less';svg.appendChild(h2);
+    cross=E('line',{y1:TY,y2:BY+BH,stroke:'var(--ink)','stroke-width':1,opacity:0,'stroke-dasharray':'3 3'});
+    svg.appendChild(cross);
+    for(const k in S){
+      const p=E('path',{fill:'none',stroke:S[k].c,'stroke-width':k==='sfr'?2.6:2,'stroke-linejoin':'round','stroke-linecap':'round'});
+      if(S[k].d)p.setAttribute('stroke-dasharray',S[k].d);
+      svg.appendChild(p);paths[k]=p;
+      const l=E('text',{x:ML+PW+10,fill:'var(--muted)','font-family':'var(--mono)','font-size':11.5,'dominant-baseline':'middle'});
+      l.textContent=S[k].n;svg.appendChild(l);labels[k]=l;
+    }
+    lessPath=E('path',{fill:'none',stroke:'var(--accent)','stroke-width':2.6,'stroke-linecap':'round'});
+    svg.appendChild(lessPath);
+    lessLab=E('text',{x:ML+PW+10,fill:'var(--accent)','font-family':'var(--mono)','font-size':11.5,'font-weight':600,'dominant-baseline':'middle'});
+    svg.appendChild(lessLab);
+    svg.addEventListener('mousemove',ev=>{
+      const r=svg.getBoundingClientRect(),sx=(ev.clientX-r.left)/r.width*W;
+      if(sx<ML||sx>ML+PW){tip.style.opacity=0;cross.setAttribute('opacity',0);return;}
+      const c=DATA[scen].curve.filter(d=>d.r>1);
+      let best=c[0];for(const d of c)if(Math.abs(x(d.share)-sx)<Math.abs(x(best.share)-sx))best=d;
+      cross.setAttribute('x1',x(best.share));cross.setAttribute('x2',x(best.share));cross.setAttribute('opacity',.35);
+      tipOn(tip,host,ev,'ratio '+best.r.toFixed(2)+':1  ·  '+best.share.toFixed(0)+'% of levy from land\nvacant '+pct(best.vac)+'   parking '+pct(best.park)+'\nsingle family '+pct(best.sfr)+'\npaying less '+best.less.toFixed(2)+'%');
+    });
+    svg.addEventListener('mouseleave',()=>{tip.style.opacity=0;cross.setAttribute('opacity',0);});
+  }
+  function update(){
+    const c=DATA[scen].curve,cl=c.filter(d=>d.r>1),last=c[c.length-1];
+    for(const k in S){paths[k].setAttribute('d',line(c,k,yt));labels[k].setAttribute('y',yt(last[k]));}
+    lessPath.setAttribute('d',line(cl,'less',yb));
+    lessLab.setAttribute('y',yb(last.less));lessLab.textContent=last.less.toFixed(2)+'% flat';
+  }
+  return{build,update};
+})();
+
+const F3=(()=>{
+  const svg=document.getElementById('fig3'),host=document.getElementById('p3'),tip=document.getElementById('t3');
+  const ML=210,MR=74,MT=36,MB=48,W=1000,H=500,PW=W-ML-MR,PH=H-MT-MB;
+  const order=DATA.assessed.cats.map(c=>c.name),RH=PH/order.length;
+  const x=v=>ML+v*PW;
+  const rows={};let thr,thrLab;
+  function build(){
+    for(let t=0;t<=1.0001;t+=0.2){
+      svg.appendChild(E('line',{x1:x(t),x2:x(t),y1:MT-6,y2:MT+PH,stroke:'var(--rule)','stroke-width':1,opacity:.5}));
+      const l=E('text',{x:x(t),y:MT+PH+20,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11});
+      l.textContent=t.toFixed(1);svg.appendChild(l);
+    }
+    const ax=E('text',{x:ML+PW/2,y:H-10,'text-anchor':'middle',fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'font-weight':500});
+    ax.textContent='Land share of taxable value';svg.appendChild(ax);
+    order.forEach((name,i)=>{
+      const cy=MT+i*RH+RH/2;
+      const lab=E('text',{x:ML-14,y:cy+4,'text-anchor':'end',fill:'var(--ink)','font-family':'var(--mono)','font-size':11.5});
+      lab.textContent=name.length>26?name.slice(0,25)+'…':name;svg.appendChild(lab);
+      const bar=E('rect',{y:cy-4,height:8,rx:4});bar.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
+      const dot=E('circle',{cy:cy,r:5,stroke:'var(--surface)','stroke-width':2});
+      dot.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
+      const val=E('text',{y:cy+4,fill:'var(--muted)','font-family':'var(--mono)','font-size':11,'dominant-baseline':'middle'});
+      val.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
+      const hit=E('rect',{x:ML,y:cy-RH/2,width:PW,height:RH,fill:'transparent'});
+      hit.dataset.name=name;
+      svg.appendChild(bar);svg.appendChild(dot);svg.appendChild(val);svg.appendChild(hit);
+      rows[name]={bar,dot,val};
+    });
+    thr=E('line',{y1:MT-16,y2:MT+PH+4,stroke:'var(--accent)','stroke-width':2.5});
+    thrLab=E('text',{y:MT-22,'text-anchor':'middle',fill:'var(--accent)','font-family':'var(--mono)','font-size':12,'font-weight':600});
+    thr.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
+    thrLab.style.transition='all .55s cubic-bezier(.4,0,.2,1)';
+    svg.appendChild(thr);svg.appendChild(thrLab);
+    svg.addEventListener('mousemove',ev=>{
+      const t=ev.target;
+      if(!t.dataset||!t.dataset.name){tip.style.opacity=0;return;}
+      const c=DATA[scen].cats.find(z=>z.name===t.dataset.name);
+      tipOn(tip,host,ev,c.name+'\n'+fmt(c.n)+' parcels  ·  land share '+c.ls.toFixed(4)+'\n'+(c.ls>DATA[scen].S?'pays more':'pays less'));
+    });
+    svg.addEventListener('mouseleave',()=>tip.style.opacity=0);
+  }
+  function update(){
+    const S=DATA[scen].S,cats=DATA[scen].cats;
+    thr.setAttribute('x1',x(S));thr.setAttribute('x2',x(S));
+    thrLab.setAttribute('x',x(S));thrLab.textContent=S.toFixed(4);
+    order.forEach(name=>{
+      const c=cats.find(z=>z.name===name),r=rows[name];
+      const more=c.ls>S,a=x(Math.min(c.ls,S)),b=x(Math.max(c.ls,S));
+      const col=more?'var(--more)':'var(--less)';
+      r.bar.setAttribute('x',a);r.bar.setAttribute('width',Math.max(2,b-a));r.bar.setAttribute('fill',col);
+      r.dot.setAttribute('cx',x(c.ls));r.dot.setAttribute('fill',col);
+      r.val.setAttribute('x',x(c.ls)+(more?11:-11));
+      r.val.setAttribute('text-anchor',more?'start':'end');
+      r.val.textContent=c.ls.toFixed(3);
+    });
+  }
+  return{build,update};
+})();
+
+function render(next){
+  scen=next;
+  F1.update();F2.update();F3.update();
+  const d=DATA[scen];
+  document.getElementById('ro-val').textContent=d.curve[d.curve.length-1].less.toFixed(1)+'%';
+  document.getElementById('btn-a').setAttribute('aria-pressed',String(scen==='assessed'));
+  document.getElementById('btn-b').setAttribute('aria-pressed',String(scen==='corrected'));
+}
+F1.build();F2.build();F3.build();
+document.getElementById('btn-a').addEventListener('click',()=>render('assessed'));
+document.getElementById('btn-b').addEventListener('click',()=>render('corrected'));
+render('assessed');
+})();
+</script>
+</body>
+</html>

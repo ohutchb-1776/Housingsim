@@ -3,8 +3,10 @@
   "use strict";
   const { METRICS, column, summarize, quantile } = Model;
 
-  const INK = "#e6edf3", MUTED = "#8b949e", GRID = "#252c36";
-  const GROUP_COLORS = ["#f85149", "#f0883e", "#58a6ff", "#a371f7"];
+  const token = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const tk = () => ({ ink: token("--ink"), muted: token("--muted"), grid: token("--rule-soft"), line: token("--rule"),
+    surface: token("--surface"), sunk: token("--sunk"), more: token("--more"), less: token("--less"), accent: token("--accent") });
+  const GROUP_COLORS = ["#b5472f", "#d08a2e", "#2f7fc1", "#5b4a9e"];
   const CONFIG = { displayModeBar: false, responsive: true };
 
   function rgba(hex, a) {
@@ -13,17 +15,17 @@
   }
 
   function base(extra = {}) {
-    const ax = { gridcolor: GRID, zerolinecolor: GRID, linecolor: GRID, tickfont: { color: MUTED, size: 11 }, titlefont: { color: MUTED, size: 12 } };
+    const ax = { gridcolor: tk().grid, zerolinecolor: tk().grid, linecolor: tk().grid, tickfont: { color: tk().muted, size: 11 }, titlefont: { color: tk().muted, size: 12 } };
     return Object.assign({
       paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-      font: { family: "Inter, system-ui, sans-serif", color: INK, size: 12 },
+      font: { family: "Public Sans, system-ui, sans-serif", color: tk().ink, size: 12 },
       margin: { l: 64, r: 20, t: 14, b: 46 },
       xaxis: { ...ax }, yaxis: { ...ax },
       legend: { orientation: "h", y: -0.18, font: { size: 12 } },
-      hoverlabel: { bgcolor: "#1a2029", bordercolor: "#2a313c", font: { color: INK } },
+      hoverlabel: { bgcolor: tk().surface, bordercolor: tk().line, font: { color: tk().ink, family: "Public Sans, system-ui, sans-serif" } },
     }, extra);
   }
-  const axis = (title, more = {}) => ({ title: { text: title }, gridcolor: GRID, zerolinecolor: GRID, linecolor: GRID, tickfont: { color: MUTED, size: 11 }, ...more });
+  const axis = (title, more = {}) => ({ title: { text: title }, gridcolor: tk().grid, zerolinecolor: tk().grid, linecolor: tk().grid, tickfont: { color: tk().muted, size: 11 }, ...more });
   const prefix = (m) => (METRICS[m].unit === "$" ? "$" : "");
   const suffix = (m) => (METRICS[m].unit === "%" ? "%" : "");
 
@@ -114,12 +116,13 @@
       z.push(row); text.push(trow);
     }
     const good = mode === "low";
-    const scale = good ? [[0, "#8b1d1d"], [0.5, "#1a2029"], [1, "#1f7a3a"]] : [[0, "#1f4f99"], [0.5, "#1a2029"], [1, "#a32626"]];
+    const k = tk();
+    const scale = good ? [[0, k.more], [0.5, k.sunk], [1, k.accent]] : [[0, k.less], [0.5, k.sunk], [1, k.more]];
     Plotly.react(el, [{ type: "heatmap", z, x: results.map((r) => r.policy.name), y: nbhds, text, texttemplate: "%{text}",
-      textfont: { color: "#fff", size: 13 }, colorscale: scale, showscale: false, xgap: 3, ygap: 3,
+      textfont: { color: tk().ink, size: 13 }, colorscale: scale, showscale: false, xgap: 3, ygap: 3,
       hovertemplate: "%{y} · %{x}<br>%{text}<extra></extra>" }],
-      base({ margin: { l: 100, r: 10, t: 10, b: 90 }, xaxis: { tickfont: { color: INK, size: 11 }, showgrid: false, tickangle: -25, automargin: true },
-        yaxis: { tickfont: { color: INK, size: 12 }, showgrid: false, autorange: "reversed" } }), CONFIG);
+      base({ margin: { l: 100, r: 10, t: 10, b: 90 }, xaxis: { tickfont: { color: tk().ink, size: 11 }, showgrid: false, tickangle: -25, automargin: true },
+        yaxis: { tickfont: { color: tk().ink, size: 12 }, showgrid: false, autorange: "reversed" } }), CONFIG);
   }
 
   function dist(el, results, metric) {
@@ -134,14 +137,14 @@
     const T = res.T, S = res.S, years = [...Array(T + 1).keys()], c = res.policy.color, b = bands(res, "rent");
     const shapes = [];
     for (let t = 1; t <= T; t++) if (res.trace.recession[(t - 1) * S + s])
-      shapes.push({ type: "rect", xref: "x", yref: "paper", x0: t - 0.5, x1: t + 0.5, y0: 0, y1: 1, fillcolor: "rgba(248,81,73,.13)", line: { width: 0 }, layer: "below" });
+      shapes.push({ type: "rect", xref: "x", yref: "paper", x0: t - 0.5, x1: t + 0.5, y0: 0, y1: 1, fillcolor: rgba(tk().more, 0.1), line: { width: 0 }, layer: "below" });
     const traces = [
       { x: years.concat([...years].reverse()), y: b.p90.concat([...b.p10].reverse()), fill: "toself", fillcolor: rgba(c, 0.12), line: { width: 0 }, name: "Middle 80% of all runs", hoverinfo: "skip" },
       { x: years, y: b.p50, mode: "lines", line: { color: c, width: 1.5, dash: "dot" }, name: "Median of all runs", hovertemplate: "Median $%{y:,.0f}<extra></extra>" },
-      { x: years, y: years.map((t) => res.rent[t * S + s]), mode: "lines+markers", line: { color: "#fff", width: 3 }, marker: { size: 5, color: c },
+      { x: years, y: years.map((t) => res.rent[t * S + s]), mode: "lines+markers", line: { color: tk().ink, width: 2.5 }, marker: { size: 5, color: c },
         name: `Run #${s}`, hovertemplate: "Year %{x}: $%{y:,.0f}<extra></extra>" },
       { x: years.slice(1), y: years.slice(1).map((t) => res.trace.displacedYear[(t - 1) * S + s]), type: "bar", yaxis: "y2",
-        marker: { color: "rgba(248,81,73,.28)" }, name: "Displaced that year", hovertemplate: "%{y:,.0f} displaced<extra></extra>" },
+        marker: { color: rgba(tk().more, 0.28) }, name: "Displaced that year", hovertemplate: "%{y:,.0f} displaced<extra></extra>" },
     ];
     traces.unshift(traces.pop());
     let maxD = 0;
@@ -150,18 +153,18 @@
       yaxis2: axis("Displaced per year", { overlaying: "y", side: "right", showgrid: false, range: [0, maxD * 2.4 || 1] }),
       margin: { l: 64, r: 64, t: 14, b: 46 },
       annotations: shapes.length ? [{ xref: "paper", yref: "paper", x: 1, y: 1.06, xanchor: "right", showarrow: false,
-        text: "<span style='color:#f85149'>■</span> recession years", font: { color: MUTED, size: 11 } }] : [] }), CONFIG);
+        text: "<span style='color:" + tk().more + "'>■</span> recession years", font: { color: tk().muted, size: 11 } }] : [] }), CONFIG);
   }
 
   function tornado(el, items, onClick) {
     const sorted = [...items].sort((a, b) => Math.abs(a.rho) - Math.abs(b.rho));
     Plotly.react(el, [{ type: "bar", orientation: "h", x: sorted.map((d) => d.rho), y: sorted.map((d) => d.label),
       customdata: sorted.map((d) => d.key),
-      marker: { color: sorted.map((d) => (d.rho > 0 ? "#f0883e" : "#58a6ff")) },
-      text: sorted.map((d) => (d.rho > 0 ? "+" : "") + d.rho.toFixed(2)), textposition: "outside", textfont: { color: INK },
+      marker: { color: sorted.map((d) => (d.rho > 0 ? tk().more : tk().less)) },
+      text: sorted.map((d) => (d.rho > 0 ? "+" : "") + d.rho.toFixed(2)), textposition: "outside", textfont: { color: tk().ink },
       hovertemplate: "%{y}<br>ρ = %{x:.3f}<extra></extra>" }],
-      base({ margin: { l: 250, r: 40, t: 10, b: 46 }, xaxis: axis("Spearman correlation with outcome", { range: [-1, 1], zeroline: true, zerolinecolor: MUTED }),
-        yaxis: { tickfont: { color: INK, size: 12 }, automargin: true } }), CONFIG);
+      base({ margin: { l: 250, r: 40, t: 10, b: 46 }, xaxis: axis("Spearman correlation with outcome", { range: [-1, 1], zeroline: true, zerolinecolor: tk().muted }),
+        yaxis: { tickfont: { color: tk().ink, size: 12 }, automargin: true } }), CONFIG);
     el.removeAllListeners && el.removeAllListeners("plotly_click");
     el.on("plotly_click", (e) => onClick(e.points[0].customdata));
   }
@@ -201,5 +204,5 @@
         xaxis: { visible: false }, yaxis: { visible: false }, bargap: 0.05 }, { staticPlot: true, responsive: true });
   }
 
-  root.Charts = { fan, tradeoff, stay, heat, dist, runChart, tornado, sensScatter, convergence, spark, bands, clearCache: () => cache.clear() };
+  root.Charts = { fan, tradeoff, stay, heat, dist, runChart, tornado, sensScatter, convergence, spark, bands, clearCache: () => cache.clear(), token };
 })(window);

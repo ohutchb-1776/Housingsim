@@ -11,7 +11,7 @@
 
   // ---------- Inputs ----------
   function customPolicy() {
-    return { id: "custom", name: "My Policy", color: "#f778ba",
+    return { id: "custom", name: "My Policy", color: "#c8467a",
       zoningRelief: +$("c-zr").value, publicUnits: +$("c-pu").value,
       tenantProtection: +$("c-tp").value, constructionPenalty: +$("c-cp").value,
       desc: "Your custom combination." };
@@ -55,7 +55,7 @@
     editableTable($("table-groups"), cfg.incomeGroups, GR_COLS);
     const pol = activePolicies();
     $("table-policies").innerHTML = "<table><thead><tr><th>Policy</th><th>Zoning relief</th><th>Public units / yr</th><th>Displacement ×</th><th>Construction ×</th><th style='text-align:left'>Description</th></tr></thead><tbody>" +
-      pol.map((p) => `<tr><td style="color:${p.color};font-weight:600">${p.name}</td><td>${Math.round(p.zoningRelief * 100)}%</td><td>${p.publicUnits}</td><td>${p.tenantProtection.toFixed(2)}</td><td>${p.constructionPenalty.toFixed(2)}</td><td style="text-align:left;white-space:normal;color:#c9d1d9">${p.desc}</td></tr>`).join("") +
+      pol.map((p) => `<tr><td><i class="sw" style="background:${p.color}"></i><b>${p.name}</b></td><td>${Math.round(p.zoningRelief * 100)}%</td><td>${p.publicUnits}</td><td>${p.tenantProtection.toFixed(2)}</td><td>${p.constructionPenalty.toFixed(2)}</td><td class="policy-desc">${p.desc}</td></tr>`).join("") +
       "</tbody></table>";
   }
 
@@ -159,7 +159,7 @@
     const T = cfg.years, ms = Object.keys(METRICS);
     let h = "<table><thead><tr><th>Policy</th>" + ms.map((m) => `<th>${METRICS[m].label}</th>`).join("") + "</tr></thead><tbody>";
     for (const r of results) {
-      h += `<tr><td style="color:${r.policy.color};font-weight:600">${r.policy.name}</td>` + ms.map((m) => {
+      h += `<tr><td><i class="sw" style="background:${r.policy.color}"></i><b>${r.policy.name}</b></td>` + ms.map((m) => {
         const s = summarize(column(r[m], T, r.S));
         return `<td>${fmt(m, s.median)}<span class="sub">${fmt(m, s.p10)} – ${fmt(m, s.p90)}</span></td>`;
       }).join("") + "</tr>";
@@ -190,7 +190,7 @@
     $("table-uncertain").innerHTML = h + "</tbody></table>";
     if (window.katex) document.querySelectorAll("#table-uncertain .sym").forEach((td) => katex.render(td.dataset.tex, td));
     else document.querySelectorAll("#table-uncertain .sym").forEach((td) => (td.textContent = td.dataset.tex.replace("\\", "")));
-    keys.forEach((k) => Charts.spark($("spark-" + k), r.params[k], "#f0883e"));
+    keys.forEach((k) => Charts.spark($("spark-" + k), r.params[k], Charts.token("--rand")));
   }
 
   function pickRun(mode) {
@@ -218,7 +218,7 @@
     h += `<tr><td>0</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>${fmt("rent", r.rent[s])}</td><td>${fmt("burden", r.burden[s])}</td></tr>`;
     for (let t = 1; t <= T; t++) {
       const i = (t - 1) * S + s, rec = r.trace.recession[i];
-      h += `<tr class="${rec ? "recession" : ""}"><td>${t}</td><td>${rec ? "<b style='color:#f85149'>Recession</b>" : "Normal"}</td>
+      h += `<tr class="${rec ? "recession" : ""}"><td>${t}</td><td>${rec ? "<b style='color:var(--more)'>Recession</b>" : "Normal"}</td>
         <td>${pct(r.trace.cityDemandShock[i])}</td><td>${pct(r.trace.wageShock[i])}</td>
         <td>${Math.round(r.trace.completions[i]).toLocaleString()}</td><td>${Math.round(r.trace.displacedYear[i]).toLocaleString()}</td>
         <td>${Math.round(r.trace.inMovers[i]).toLocaleString()}</td><td>${pct(r.trace.tightness[i])}</td>
